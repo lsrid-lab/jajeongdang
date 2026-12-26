@@ -1,0 +1,3308 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>자정당 · 자영업자를 위한 정당한 권리</title>
+<style>
+/*
+  Design Exploration (own-look):
+  1. Broadsheet street poster outside a neighborhood shopping arcade (newsprint, heavy black type, vermilion stamp).
+  2. Traditional market brass-plated awning & ledger counter (warm ochre, awning green, embossed brass).
+  3. Modern Korean civic advocacy official homepage (crisp white paper, bold civic cobalt blue #1543A8, signal coral #D93829 accent, decisive signboard typography).
+  Chosen: #3 Modern Korean civic advocacy official portal — multi-category tabs putting "핵심 4대 권리" into one category and elevating "현장서비스" (11 services + smart bundles) as a core pillar alongside self-check, policy news, legal library, proposals, and notices.
+  Ground: #F4F6FA reading surface with #1543A8 hero; Dark mode #0B111E ground with #121B2E surface and #2563EB highlights.
+*/
+
+:root {
+  --bg: #F4F6FA;
+  --surface: #FFFFFF;
+  --surface-alt: #EDF1F8;
+  --ink: #111827;
+  --ink-muted: #4B5563;
+  --ink-soft: #6B7280;
+  --line: #DDE3EE;
+  --civic: #1543A8;
+  --civic-deep: #0E2E78;
+  --civic-soft: #E8EFFC;
+  --civic-on: #FFFFFF;
+  --signal: #D93829;
+  --signal-soft: #FDECEB;
+  --amber: #B4690E;
+  --amber-soft: #FEF3C7;
+  --ok: #0F7A4A;
+  --ok-soft: #E6F6EE;
+  --radius: 14px;
+  --shadow: 0 6px 24px rgba(17, 24, 39, 0.06);
+  --max-w: 1080px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0B111E;
+    --surface: #121B2E;
+    --surface-alt: #1A2540;
+    --ink: #F1F5F9;
+    --ink-muted: #B6C2D4;
+    --ink-soft: #8A99B2;
+    --line: #253352;
+    --civic: #2563EB;
+    --civic-deep: #1D4ED8;
+    --civic-soft: #172747;
+    --civic-on: #FFFFFF;
+    --signal: #F05244;
+    --signal-soft: #3B1B1B;
+    --amber: #F5B025;
+    --amber-soft: #3A2A0A;
+    --ok: #34D399;
+    --ok-soft: #103227;
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-x: hidden;
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+}
+
+.glyph {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Header & Category Bar */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-header {
+    background: rgba(11, 17, 30, 0.92);
+  }
+}
+
+.header-top {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 10px 18px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: left;
+  font-family: inherit;
+  padding: 0;
+  min-height: 44px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--civic);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 19px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-name {
+  font-family: "Do Hyeon", "Black Han Sans", "Pretendard", sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+
+.header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--civic);
+  background: var(--civic-soft);
+  color: var(--civic);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.header-cta.signed {
+  border-color: var(--ok);
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.tab-bar-wrap {
+  border-top: 1px solid var(--line);
+  min-width: 0;
+}
+
+.tab-bar {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.tab-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  position: relative;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 12px 12px;
+  min-height: 44px;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+.tab-btn:hover {
+  color: var(--civic);
+}
+
+.tab-btn.active {
+  color: var(--civic);
+}
+
+.tab-btn.active::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--civic);
+}
+
+/* Layout */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 18px;
+}
+
+.tab-panel {
+  display: none;
+  animation: fadeIn 0.18s ease;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero (Home) */
+.hero {
+  background: linear-gradient(135deg, var(--civic-deep) 0%, var(--civic) 65%, #1E54C8 100%);
+  color: var(--civic-on);
+  padding: 36px 0 42px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -90px;
+  top: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 780px) {
+  .hero {
+    padding: 52px 0 58px;
+  }
+  .hero-grid {
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 36px;
+  }
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.hero-title {
+  font-family: "Do Hyeon", "Black Han Sans", "Pretendard", sans-serif;
+  font-size: clamp(30px, 6vw, 48px);
+  line-height: 1.15;
+  margin-bottom: 14px;
+  word-break: keep-all;
+}
+
+.hero-title .accent {
+  color: #FFD166;
+}
+
+.hero-desc {
+  font-size: clamp(14.5px, 2vw, 17px);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 560px;
+  margin-bottom: 22px;
+  word-break: keep-all;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.1s, opacity 0.15s, background 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-white {
+  background: #FFFFFF;
+  color: var(--civic-deep);
+}
+
+.btn-outline-white {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 255, 255, 0.48);
+}
+
+.btn-civic {
+  background: var(--civic);
+  color: #FFFFFF;
+}
+
+.btn-soft {
+  background: var(--civic-soft);
+  color: var(--civic);
+}
+
+.btn-signal {
+  background: var(--signal);
+  color: #FFFFFF;
+}
+
+.btn-signed {
+  background: var(--ok);
+  color: #FFFFFF;
+}
+
+.hero-visual {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  padding: 20px 18px;
+  text-align: center;
+}
+
+.hero-visual img {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  margin-bottom: 10px;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.28));
+}
+
+.hero-visual-title {
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+.hero-visual-sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.86);
+  margin-bottom: 12px;
+}
+
+.pledge-box {
+  background: rgba(0, 0, 0, 0.22);
+  border-radius: 11px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.pledge-label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.pledge-num {
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 22px;
+  color: #FFD166;
+}
+
+/* Section heads */
+.page-head {
+  padding: 28px 0 18px;
+}
+
+.page-title {
+  font-family: "Do Hyeon", "Black Han Sans", "Pretendard", sans-serif;
+  font-size: clamp(25px, 4.5vw, 32px);
+  line-height: 1.2;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.page-sub {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+  margin-top: 6px;
+  word-break: keep-all;
+}
+
+.sub-sec {
+  margin-top: 28px;
+}
+
+.sub-title {
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 21px;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.sub-desc {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+  word-break: keep-all;
+}
+
+/* Home category hub */
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 22px;
+}
+
+@media (min-width: 780px) {
+  .hub-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+}
+
+.hub-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 14px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 104px;
+  transition: border-color 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+.hub-card:hover {
+  border-color: var(--civic);
+  box-shadow: var(--shadow);
+}
+
+.hub-card:active {
+  transform: scale(0.98);
+}
+
+.hub-card.highlight {
+  border-color: var(--civic);
+  background: var(--civic-soft);
+}
+
+.hub-icon {
+  color: var(--civic);
+  margin-bottom: 2px;
+}
+
+.hub-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.hub-meta {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+/* Highlight manifesto banner */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 18px;
+  box-shadow: var(--shadow);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--civic-soft);
+  color: var(--civic);
+}
+
+.badge.signal {
+  background: var(--signal-soft);
+  color: var(--signal);
+}
+
+.badge.amber {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.badge.ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.badge.muted {
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+}
+
+/* Bundles (조합 패키지) */
+.bundle-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 780px) {
+  .bundle-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+}
+
+.bundle-card {
+  background: var(--surface);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bundle-card.featured {
+  border-color: var(--civic);
+  box-shadow: var(--shadow);
+}
+
+.bundle-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.bundle-desc {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+.bundle-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mini-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 7px;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+
+.bundle-card .btn {
+  margin-top: auto;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+/* Filter chips */
+.filter-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.chip.active {
+  background: var(--civic);
+  border-color: var(--civic);
+  color: #FFFFFF;
+}
+
+/* Service grid (9 services) */
+.svc-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 680px) {
+  .svc-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .svc-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.svc-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.svc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.svc-name {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.svc-desc {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.svc-point {
+  font-size: 12.5px;
+  color: var(--civic);
+  font-weight: 700;
+  background: var(--civic-soft);
+  padding: 7px 10px;
+  border-radius: 8px;
+  word-break: keep-all;
+}
+
+.svc-btn {
+  margin-top: auto;
+  min-height: 44px;
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.svc-btn:hover {
+  border-color: var(--civic);
+  color: var(--civic);
+  background: var(--civic-soft);
+}
+
+/* Rights accordion */
+.rights-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 780px) {
+  .rights-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+}
+
+.right-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.right-card.open {
+  border-color: var(--civic);
+  box-shadow: var(--shadow);
+}
+
+.right-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+  min-height: 44px;
+}
+
+.right-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.right-idx {
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 18px;
+  color: var(--civic);
+  background: var(--civic-soft);
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.right-title {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.right-summary {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+  word-break: keep-all;
+}
+
+.right-chev {
+  color: var(--ink-soft);
+  margin-top: 6px;
+  transition: transform 0.2s;
+}
+
+.right-card.open .right-chev {
+  transform: rotate(180deg);
+  color: var(--civic);
+}
+
+.right-body {
+  display: none;
+  padding: 0 18px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.right-card.open .right-body {
+  display: block;
+}
+
+.detail-block {
+  margin-top: 13px;
+}
+
+.detail-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--civic);
+  margin-bottom: 3px;
+}
+
+.detail-label.problem { color: var(--signal); }
+.detail-label.tip { color: var(--ok); }
+
+.detail-text {
+  font-size: 14px;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+/* Info lists (Policy / Archive / Notices / Intro) */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 780px) {
+  .info-grid.two {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .info-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.info-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.info-body {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.info-foot {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.notice-list {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.notice-row {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.notice-row + .notice-row {
+  border-top: 1px solid var(--line);
+}
+
+.notice-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.notice-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.notice-desc {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  word-break: keep-all;
+}
+
+/* Checklist */
+.prog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.prog-title { font-size: 15px; font-weight: 700; }
+.prog-count { font-size: 14px; font-weight: 800; color: var(--civic); }
+
+.prog-bar {
+  height: 10px;
+  background: var(--surface-alt);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.prog-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--civic), #2F6DF6);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.chk-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 780px) {
+  .chk-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+.chk-item {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  font-family: inherit;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chk-item.done {
+  background: var(--ok-soft);
+  border-color: var(--ok);
+}
+
+.chk-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid var(--ink-soft);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: #fff;
+  background: var(--surface);
+}
+
+.chk-item.done .chk-box {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+.chk-text {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.chk-sub {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+/* Forms & Boards */
+.board-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .board-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: start;
+  }
+}
+
+.form-field { margin-bottom: 12px; }
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 13px;
+  min-height: 44px;
+  outline: none;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  border-color: var(--civic);
+  background: var(--surface);
+}
+
+.form-textarea {
+  min-height: 88px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.form-msg {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+  min-height: 18px;
+  color: var(--ok);
+}
+
+.form-msg.err { color: var(--signal); }
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px 16px;
+}
+
+.post-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.post-del {
+  background: transparent;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  min-height: 32px;
+}
+
+.post-del:hover {
+  background: var(--signal-soft);
+  color: var(--signal);
+}
+
+.post-title {
+  font-size: 15.5px;
+  font-weight: 800;
+  margin-bottom: 4px;
+  word-break: keep-all;
+}
+
+.post-body {
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.post-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--ink-soft);
+}
+
+.agree-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.agree-btn.agreed {
+  background: var(--civic-soft);
+  border-color: var(--civic);
+  color: var(--civic);
+}
+
+/* Modal / Inline Drawer for Service Request */
+.req-box {
+  margin-top: 22px;
+  border: 1.5px solid var(--civic);
+}
+
+.req-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* Footer */
+.cta-band {
+  margin-top: 36px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+@media (min-width: 720px) {
+  .cta-band {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.cta-band-title {
+  font-family: "Do Hyeon", "Pretendard", sans-serif;
+  font-size: 21px;
+}
+
+.cta-band-sub {
+  font-size: 13.5px;
+  color: var(--ink-muted);
+  margin-top: 3px;
+  word-break: keep-all;
+}
+
+footer {
+  margin-top: 32px;
+  border-top: 1px solid var(--line);
+  padding: 22px 0 8px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.foot-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (min-width: 720px) {
+  .foot-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.foot-brand {
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(20px);
+  background: #111827;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 11px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 60;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+<meta name="theme-color" content="#1543A8">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="glyph-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="glyph-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="glyph-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></symbol>
+  <symbol id="glyph-chart-bar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="20" y2="10"/><line x1="18" x2="18" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="16"/></symbol>
+  <symbol id="glyph-alert-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+  <symbol id="glyph-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
+  <symbol id="glyph-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="glyph-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol>
+  <symbol id="glyph-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></symbol>
+  <symbol id="glyph-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="glyph-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol>
+</svg>
+
+<header class="site-header">
+  <div class="header-top">
+    <button class="brand" type="button" data-go="home">
+      <span class="brand-mark">자</span>
+      <span class="brand-text">
+        <span class="brand-name">자정당</span>
+        <span class="brand-sub">자영업자를 위한 정당한 권리</span>
+      </span>
+    </button>
+    <button class="header-cta" id="headerPledgeBtn" type="button">지지 참여</button>
+  </div>
+  <div class="tab-bar-wrap">
+    <nav class="tab-bar" aria-label="카테고리 메뉴">
+      <button class="tab-btn active" type="button" data-tab="home">홈</button>
+      <button class="tab-btn" type="button" data-tab="services">현장 서비스</button>
+      <button class="tab-btn" type="button" data-tab="aimkt">AI 무료마케팅</button>
+      <button class="tab-btn" type="button" data-tab="calc">매장수익계산기</button>
+      <button class="tab-btn" type="button" data-tab="price">가격 비교·제보</button>
+      <button class="tab-btn" type="button" data-tab="rights">핵심 4대 권리</button>
+      <button class="tab-btn" type="button" data-tab="about">소개·취지</button>
+      <button class="tab-btn" type="button" data-tab="policy">지원금·정책</button>
+      <button class="tab-btn" type="button" data-tab="archive">임대차·자료실</button>
+      <button class="tab-btn" type="button" data-tab="check">권리 점검</button>
+      <button class="tab-btn" type="button" data-tab="board">현장 제안</button>
+      <button class="tab-btn" type="button" data-tab="ideas">개선·추가 제안</button>
+      <button class="tab-btn" type="button" data-tab="notices">공지·소식</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HOME -->
+  <div class="tab-panel active" id="panel-home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-megaphone"></use></svg>
+            현장서비스 · 정당한 권리
+          </div>
+          <h1 class="hero-title">일한 만큼 남는 장사,<br><span class="accent">정당한 기준과 연결</span>을 만듭니다.</h1>
+          <p class="hero-desc">말뿐인 구호가 아니라 사장님 가게에 당장 필요한 냉장·전기·일용직·투명 유통부터 세무·노무·창업, 그리고 배달 수수료·임대차 권리까지 한곳에 모았습니다.</p>
+          <div class="hero-actions">
+            <button class="btn btn-white" type="button" data-go="services">현장서비스 보기</button>
+            <button class="btn btn-outline-white" type="button" data-go="rights">핵심 4대 권리 보기</button>
+          </div>
+        </div>
+
+        <aside class="hero-visual">
+          <svg viewBox="0 0 96 96" width="82" height="82" aria-label="공정한 저울 상징" style="margin:0 auto 10px;display:block;filter:drop-shadow(0 8px 16px rgba(0,0,0,0.28));">
+  <circle cx="48" cy="48" r="44" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+  <path d="M48 22v50M32 72h32M24 34h48" stroke="#FFD166" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="48" cy="22" r="4.5" fill="#FFD166"/>
+  <path d="M24 34l-9 18h18l-9-18zM72 34l-9 18h18l-9-18z" fill="rgba(255,255,255,0.9)" stroke="#FFD166" stroke-width="2.5" stroke-linejoin="round"/>
+</svg>
+          <div class="hero-visual-title">자정당 지지 참여</div>
+          <div class="hero-visual-sub">현재 <strong>서울 서초구</strong> 운영중 · 순차 확대 예정</div>
+          <div class="pledge-box">
+            <span class="pledge-label">현재 지지 참여</span>
+            <span class="pledge-num" id="pledgeCount">0명</span>
+          </div>
+          <button class="btn btn-signal" id="pledgeBtn" type="button" style="width:100%;">
+            <svg class="glyph" style="width:18px;height:18px;" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
+            <span id="pledgeBtnText">지지 참여하기</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="panel" style="margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+        <div style="min-width:0;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:4px;">
+            <span style="font-family:'Do Hyeon','Pretendard',sans-serif;font-size:19px;color:var(--ink);">서비스 지역</span>
+            <span class="badge ok">서초구 운영중</span>
+            <span class="badge muted">타 지역 순차 확대 예정</span>
+          </div>
+          <p style="font-size:13.5px;color:var(--ink-muted);word-break:keep-all;">현재는 <strong>서울 서초구</strong> 매장을 중심으로 현장서비스를 운영하며, 검증된 파트너와 함께 강남·송파·동작·과천 등 인접 지역으로 점차 넓혀 나갈 예정입니다.</p>
+        </div>
+        <button class="btn btn-soft" type="button" data-go="services" style="min-height:42px;padding:8px 14px;font-size:13.5px;flex-shrink:0;">현장서비스 신청</button>
+      </div>
+
+      <div class="hub-grid">
+        <button class="hub-card highlight" type="button" data-go="services">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-grid"></use></svg></span>
+          <span class="hub-name">현장 서비스</span>
+          <span class="hub-meta">11가지 필수 현장서비스 + 조합 패키지</span>
+        </button>
+        <button class="hub-card" type="button" data-go="aimkt">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg></span>
+          <span class="hub-name">AI 무료마케팅</span>
+          <span class="hub-meta">무료 홍보문구 생성기 · 실전 6가지</span>
+        </button>
+        <button class="hub-card" type="button" data-go="calc">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-chart-bar"></use></svg></span>
+          <span class="hub-name">매장 수익 계산기</span>
+          <span class="hub-meta" id="homeCalcMeta">매출·비용·순수익 자동 계산</span>
+        </button>
+        <button class="hub-card" type="button" data-go="price">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg></span>
+          <span class="hub-name">가격 비교·고가 제보</span>
+          <span class="hub-meta" id="homePriceMeta">타사 대비 비싼 견적 제보</span>
+        </button>
+        <button class="hub-card" type="button" data-go="rights">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-flag"></use></svg></span>
+          <span class="hub-name">핵심 4대 권리</span>
+          <span class="hub-meta">수수료·임대차·악성리뷰·정책자금</span>
+        </button>
+        <button class="hub-card" type="button" data-go="about">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-info"></use></svg></span>
+          <span class="hub-name">자정당 소개·취지</span>
+          <span class="hub-meta">왜 자정당이 필요한가</span>
+        </button>
+        <button class="hub-card" type="button" data-go="policy">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-wallet"></use></svg></span>
+          <span class="hub-name">지원금·정책 소식</span>
+          <span class="hub-meta">2027 정책자금·운전자금 흐름</span>
+        </button>
+        <button class="hub-card" type="button" data-go="archive">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg></span>
+          <span class="hub-name">임대차·노무·세무 자료실</span>
+          <span class="hub-meta">계약·급여·세무 핵심 체크</span>
+        </button>
+        <button class="hub-card" type="button" data-go="check">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg></span>
+          <span class="hub-name">우리 가게 권리 점검</span>
+          <span class="hub-meta" id="homeCheckMeta">0/6 항목 완료</span>
+        </button>
+        <button class="hub-card" type="button" data-go="board">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg></span>
+          <span class="hub-name">현장 제안·불편 제보</span>
+          <span class="hub-meta" id="homePostMeta">3건 등록됨</span>
+        </button>
+        <button class="hub-card" type="button" data-go="ideas">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></span>
+          <span class="hub-name">개선·추가 제안</span>
+          <span class="hub-meta" id="homeIdeaMeta">새 기능 · 불편 개선 아이디어</span>
+        </button>
+        <button class="hub-card" type="button" data-go="notices">
+          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-bell"></use></svg></span>
+          <span class="hub-name">공지·활동 소식</span>
+          <span class="hub-meta">자정당 운영·업데이트 소식</span>
+        </button>
+      </div>
+
+      <div class="sub-sec">
+        <h2 class="sub-title">추천 조합 패키지 미리보기</h2>
+        <p class="sub-desc">자주 같이 찾는 현장 서비스를 상황별로 묶어 두었습니다. 눌러서 바로 신청할 수 있습니다.</p>
+        <div class="bundle-grid" id="homeBundles"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICES (현장서비스) -->
+  <div class="tab-panel" id="panel-services">
+    <div class="container">
+      <div class="page-head">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px;">
+          <span class="badge signal">현장서비스</span>
+          <span class="badge ok">현재 가능 지역: 서울 서초구</span>
+        </div>
+        <h1 class="page-title">자정당 현장 실전 서비스</h1>
+        <p class="page-sub">장사하다 급할 때 바로 필요한 11가지 필수 현장서비스를 투명한 기준으로 조합·연결합니다. 현재는 <strong>서초구 전용</strong>으로 운영하며 점차 지역을 넓혀 갈 예정입니다.</p>
+      </div>
+
+      <div class="sub-sec" style="margin-top:8px;">
+        <h2 class="sub-title">상황별 추천 조합 패키지</h2>
+        <p class="sub-desc">따로 업체 찾느라 시간·비용 낭비하지 않도록 필요한 서비스만 묶었습니다.</p>
+        <div class="bundle-grid" id="serviceBundles"></div>
+      </div>
+
+      <div class="sub-sec">
+        <h2 class="sub-title">11가지 전체 서비스</h2>
+        <p class="sub-desc">분야별 버튼을 눌러 원하는 서비스만 골라 볼 수 있습니다.</p>
+        <div class="filter-row" id="svcFilters">
+          <button class="chip active" type="button" data-filter="all">전체 (11)</button>
+          <button class="chip" type="button" data-filter="facility">시설·통신·보안 (4)</button>
+          <button class="chip" type="button" data-filter="expert">세무·노무 전문가 (2)</button>
+          <button class="chip" type="button" data-filter="ops">인력·물류·홍보 (3)</button>
+          <button class="chip" type="button" data-filter="open">신규창업·인테리어 (2)</button>
+        </div>
+        <div class="svc-grid" id="svcGrid"></div>
+      </div>
+
+      <div class="panel req-box" id="svcReqPanel">
+        <div class="req-head">
+          <div>
+            <h2 class="sub-title" style="margin-bottom:2px;">서비스 연결 · 조합 문의 접수</h2>
+            <p class="page-sub" style="margin-top:0;font-size:13px;">위 서비스나 조합의 버튼을 누르면 항목이 자동으로 채워집니다.</p>
+          </div>
+          <span class="badge" id="reqCountBadge">접수 0건</span>
+        </div>
+        <form id="svcReqForm">
+          <div class="form-field">
+            <label class="form-label" for="reqService">필요한 서비스 / 조합</label>
+            <input class="form-input" id="reqService" type="text" maxlength="80" placeholder="예: 오픈·리모델링 올인원 조합 또는 냉장냉동기사서비스">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="reqStore">상호·지역 (선택)</label>
+            <input class="form-input" id="reqStore" type="text" maxlength="60" placeholder="예: 서초구 양재동 식당">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="reqNote">상황 메모</label>
+            <textarea class="form-textarea" id="reqNote" maxlength="300" placeholder="급한 일정, 고장 증상, 원하시는 조건 등을 짧게 적어 주세요."></textarea>
+          </div>
+          <button class="btn btn-civic" type="submit" style="width:100%;">연결 요청 남기기</button>
+          <div class="form-msg" id="svcReqMsg" role="status" aria-live="polite"></div>
+        </form>
+        <div class="post-list" id="svcReqList" style="margin-top:14px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI FREE MARKETING (AI 무료마케팅) -->
+  <div class="tab-panel" id="panel-aimkt">
+    <div class="container">
+      <div class="page-head">
+        <span class="badge" style="margin-bottom:8px;">비용 0원 홍보</span>
+        <h1 class="page-title">AI 무료마케팅</h1>
+        <p class="page-sub">광고비 들이지 않고 AI로 우리 가게 홍보 문구·리뷰 답글·다국어 메뉴판·이벤트 안내를 바로 만들어 보세요.</p>
+      </div>
+
+      <div class="board-grid">
+        <form class="panel" id="aiMktForm">
+          <h2 class="sub-title" style="margin-bottom:4px;">무료 홍보 문구 자동 생성기</h2>
+          <p class="sub-desc" style="margin-bottom:12px;">가게 정보만 간단히 넣으면 바로 복사해 쓸 수 있는 문구 3가지를 만들어 드립니다.</p>
+          <div class="form-field">
+            <label class="form-label" for="aiPlatform">올릴 곳</label>
+            <select class="form-select" id="aiPlatform">
+              <option value="daangn">당근마켓 · 동네 홍보</option>
+              <option value="insta">인스타그램 피드 · 해시태그</option>
+              <option value="review">배달앱 · 네이버 리뷰 답글</option>
+              <option value="naver">네이버 플레이스 새소식</option>
+              <option value="sms">단골 문자 · 단체 카톡 안내</option>
+            </select>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="form-field">
+              <label class="form-label" for="aiStore">매장명</label>
+              <input class="form-input" id="aiStore" type="text" maxlength="40" placeholder="예: 양재동 국밥집">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="aiArea">동네 / 위치</label>
+              <input class="form-input" id="aiArea" type="text" maxlength="30" placeholder="예: 서초구 양재역">
+            </div>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="aiMenu">대표 메뉴 · 오늘의 강점</label>
+            <input class="form-input" id="aiMenu" type="text" maxlength="80" placeholder="예: 뜨끈한 국물, 국내산 재료, 5분 포장 가능">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="aiTone">말투</label>
+            <select class="form-select" id="aiTone">
+              <option value="warm">친근하고 따뜻한 말투</option>
+              <option value="polite">정중하고 신뢰감 있는 말투</option>
+              <option value="short">짧고 강렬한 말투</option>
+            </select>
+          </div>
+          <button class="btn btn-civic" type="submit" style="width:100%;">홍보 문구 3가지 만들기</button>
+          <div class="form-msg" id="aiMktMsg" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="post-list" id="aiMktOut">
+          <div class="panel">
+            <h3 class="info-title" style="margin-bottom:6px;">여기에 생성된 문구가 나타납니다</h3>
+            <p class="info-body">왼쪽에 매장명과 대표 메뉴를 적고 <strong>홍보 문구 3가지 만들기</strong> 버튼을 누르면, 바로 복사해서 인스타·당근·배달앱에 붙여 넣을 수 있는 문구가 완성됩니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub-sec">
+        <h2 class="sub-title">사장님 자동 실행 프로세스 (6가지)</h2>
+        <p class="sub-desc">① 계정 1회 연동 → ② AI 초안·소재 생성 → ③ 확인 → ④ 등록·게시 순서로 진행됩니다.</p>
+        <div class="info-grid three">
+          <article class="info-card">
+            <span class="badge">콘텐츠 · 광고</span>
+            <h3 class="info-title">인스타·당근 자동 홍보</h3>
+            <p class="info-body"><strong>프로세스:</strong> 사진·메뉴 등록 → AI 문구·해시태그 생성 → 게시/광고 준비</p>
+            <button class="btn btn-soft" type="button" data-pick-svc="인스타·당근 홍보 연동 요청" style="min-height:42px;font-size:13px;margin-top:auto;">연동·신청하기</button>
+          </article>
+          <article class="info-card">
+            <span class="badge ok">리뷰 자동화</span>
+            <h3 class="info-title">배민·쿠팡·요기요 리뷰 답글</h3>
+            <p class="info-body"><strong>프로세스:</strong> 신규 리뷰 자동 감지 → 맞춤 답글 초안 작성 → 확인 후 등록</p>
+            <button class="btn btn-soft" type="button" data-pick-svc="배달앱 리뷰 자동 답글 연동 요청" style="min-height:42px;font-size:13px;margin-top:auto;">연동·신청하기</button>
+          </article>
+          <article class="info-card">
+            <span class="badge">검색 노출</span>
+            <h3 class="info-title">네이버 플레이스 자동 관리</h3>
+            <p class="info-body"><strong>프로세스:</strong> 대표키워드·새소식 최적화 → 주간 이벤트/영업정보 반영</p>
+            <button class="btn btn-soft" type="button" data-pick-svc="네이버 플레이스 관리 연동 요청" style="min-height:42px;font-size:13px;margin-top:auto;">연동·신청하기</button>
+          </article>
+          <article class="info-card">
+            <span class="badge">외국인 손님</span>
+            <h3 class="info-title">다국어 메뉴·안내 자동 번역</h3>
+            <p class="info-body"><strong>프로세스:</strong> 메뉴판 사진/목록 업로드 → 영어·일본어·중국어 완성본 제작</p>
+            <button class="btn btn-soft" type="button" data-pick-svc="다국어 메뉴판 제작 요청" style="min-height:42px;font-size:13px;margin-top:auto;">연동·신청하기</button>
+          </article>
+          <article class="info-card">
+            <span class="badge">디자인·인쇄</span>
+            <h3 class="info-title">전단지·배너 자동 제작</h3>
+            <p class="info-body"><strong>프로세스:</strong> 행사 내용 입력 → AI 카피·시안 제작 → 바로 인쇄·배포 연계</p>
+            <button class="btn btn-soft" type="button" data-pick-svc="전단지·배너 제작 요청" style="min-height:42px;font-size:13px;margin-top:auto;">연동·신청하기</button>
+          </article>
+          <article class="info-card">
+            <span class="badge">숏폼</span>
+            <h3 class="info-title">릴스·쇼츠 자동 기획·업로드</h3>
+            <p class="info-body"><strong>프로세스:</strong> 10초 조리 영상 업로드 → 자막·대본 자동 생성 → 릴스/쇼츠 발행</p>
+            <button class="btn btn-soft" type="button" data-pick-svc="릴스·쇼츠 제작 연동 요청" style="min-height:42px;font-size:13px;margin-top:auto;">연동·신청하기</button>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFIT CALCULATOR (매장 수익 계산기) -->
+  <div class="tab-panel" id="panel-calc">
+    <div class="container">
+      <div class="page-head">
+        <span class="badge ok" style="margin-bottom:8px;">실전 경영 도구</span>
+        <h1 class="page-title">매장 수익 계산기</h1>
+        <p class="page-sub">월 매출과 비용을 입력하면 순수익, 수익률, 배달 수수료 비율, 식재료 비중을 바로 계산합니다. 입력값은 자동 저장됩니다.</p>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px;background:var(--civic);color:#FFFFFF;border-color:var(--civic);">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;">
+          <div>
+            <div style="font-size:12px;opacity:0.85;">월 총매출</div>
+            <div id="calcTotalSales" style="font-family:'Do Hyeon','Pretendard',sans-serif;font-size:clamp(18px,3.6vw,26px);margin-top:3px;">0원</div>
+          </div>
+          <div style="border-left:1px solid rgba(255,255,255,0.22);">
+            <div style="font-size:12px;opacity:0.85;">월 총비용</div>
+            <div id="calcTotalCost" style="font-family:'Do Hyeon','Pretendard',sans-serif;font-size:clamp(18px,3.6vw,26px);margin-top:3px;">0원</div>
+          </div>
+          <div style="border-left:1px solid rgba(255,255,255,0.22);">
+            <div style="font-size:12px;opacity:0.85;">예상 순수익</div>
+            <div id="calcNetProfit" style="font-family:'Do Hyeon','Pretendard',sans-serif;font-size:clamp(18px,3.6vw,26px);color:#FFD166;margin-top:3px;">0원</div>
+          </div>
+        </div>
+        <div id="calcSummaryLine" style="margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.2);font-size:13.5px;text-align:center;opacity:0.95;">숫자를 입력하면 수익률과 비용 비중이 표시됩니다.</div>
+      </div>
+
+      <div class="board-grid">
+        <div class="panel">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <h2 class="sub-title" style="margin:0;">매출 입력 (만원)</h2>
+            <button class="post-del" type="button" id="calcResetBtn">초기화</button>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="cHall">홀 · 포장 매출 (만원)</label>
+            <input class="form-input calc-in" id="cHall" data-key="jjd_calc_hall" type="number" min="0" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="cBaemin">배달의민족 매출 (만원)</label>
+            <input class="form-input calc-in" id="cBaemin" data-key="jjd_calc_baemin" type="number" min="0" inputmode="decimal" placeholder="0">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="cCoupang">쿠팡이츠 · 요기요 등 배달 매출 (만원)</label>
+            <input class="form-input calc-in" id="cCoupang" data-key="jjd_calc_coupang" type="number" min="0" inputmode="decimal" placeholder="0">
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="sub-title" style="margin-bottom:12px;">비용 입력 (만원)</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="form-field" style="grid-column:1 / -1;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px;">
+                <label class="form-label" for="cFood" style="margin-bottom:0;">식재료비</label>
+                <button type="button" id="foodDetailToggle" style="background:var(--civic-soft);color:var(--civic);border:none;border-radius:999px;padding:4px 10px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;min-height:28px;">세부 항목 열기 ▾</button>
+              </div>
+              <input class="form-input calc-in" id="cFood" data-key="jjd_calc_food" type="number" min="0" inputmode="decimal" placeholder="0 (직접 입력 또는 아래 세부 항목 입력)">
+              <div id="foodDetailBox" style="display:none;margin-top:8px;padding:12px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--line);">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                  <span style="font-size:12.5px;font-weight:800;color:var(--ink);">식재료 세부 입력 (만원 · 자동 합산)</span>
+                  <button type="button" id="foodDetailClear" class="post-del" style="padding:2px 6px;min-height:26px;">세부 초기화</button>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                  <div>
+                    <label class="form-label" for="fMeat" style="font-size:12px;">육류·가금류</label>
+                    <input class="form-input food-sub-in" id="fMeat" data-fkey="jjd_food_meat" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                  </div>
+                  <div>
+                    <label class="form-label" for="fSea" style="font-size:12px;">수산·해산물</label>
+                    <input class="form-input food-sub-in" id="fSea" data-fkey="jjd_food_sea" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                  </div>
+                  <div>
+                    <label class="form-label" for="fVeg" style="font-size:12px;">채소·농산물</label>
+                    <input class="form-input food-sub-in" id="fVeg" data-fkey="jjd_food_veg" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                  </div>
+                  <div>
+                    <label class="form-label" for="fGrain" style="font-size:12px;">쌀·곡류·면류</label>
+                    <input class="form-input food-sub-in" id="fGrain" data-fkey="jjd_food_grain" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                  </div>
+                  <div>
+                    <label class="form-label" for="fSauce" style="font-size:12px;">양념·소스·기름</label>
+                    <input class="form-input food-sub-in" id="fSauce" data-fkey="jjd_food_sauce" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                  </div>
+                  <div>
+                    <label class="form-label" for="fDrink" style="font-size:12px;">주류·음료</label>
+                    <input class="form-input food-sub-in" id="fDrink" data-fkey="jjd_food_drink" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                  </div>
+                  <div style="grid-column:1 / -1;">
+                    <label class="form-label" for="fEtc" style="font-size:12px;">반찬·가공·식자재 기타</label>
+                    <input class="form-input food-sub-in" id="fEtc" data-fkey="jjd_food_etc" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                  </div>
+                </div>
+                <div id="foodSubSummary" style="margin-top:8px;font-size:12.5px;font-weight:700;color:var(--civic);"></div>
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cLabor">인건비·일용직</label>
+              <input class="form-input calc-in" id="cLabor" data-key="jjd_calc_labor" type="number" min="0" inputmode="decimal" placeholder="0">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cRent">임대료·관리비</label>
+              <input class="form-input calc-in" id="cRent" data-key="jjd_calc_rent" type="number" min="0" inputmode="decimal" placeholder="0">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cDelivFee">배달 수수료·광고</label>
+              <input class="form-input calc-in" id="cDelivFee" data-key="jjd_calc_delivfee" type="number" min="0" inputmode="decimal" placeholder="0">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cUtil">공과금·통신</label>
+              <input class="form-input calc-in" id="cUtil" data-key="jjd_calc_util" type="number" min="0" inputmode="decimal" placeholder="0">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cEtc">기타·소모품</label>
+              <input class="form-input calc-in" id="cEtc" data-key="jjd_calc_etc" type="number" min="0" inputmode="decimal" placeholder="0">
+            </div>
+            <div class="form-field" style="grid-column:1 / -1;margin-top:4px;padding:12px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--line);margin-bottom:0;">
+              <div style="font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:8px;">보험료 지출 (국민연금 · 건강보험 · 기타보험)</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
+                <div>
+                  <label class="form-label" for="cInsPension" style="font-size:12px;">국민연금</label>
+                  <input class="form-input calc-in" id="cInsPension" data-key="jjd_calc_ins_pension" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                </div>
+                <div>
+                  <label class="form-label" for="cInsHealth" style="font-size:12px;">건강보험</label>
+                  <input class="form-input calc-in" id="cInsHealth" data-key="jjd_calc_ins_health" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                </div>
+                <div>
+                  <label class="form-label" for="cInsEtc" style="font-size:12px;">기타보험</label>
+                  <input class="form-input calc-in" id="cInsEtc" data-key="jjd_calc_ins_etc" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                </div>
+              </div>
+              <div id="insMonthlyPreview" style="margin-top:8px;font-size:12.5px;font-weight:700;color:var(--civic);">월 보험료 합계: 0원</div>
+            </div>
+            <div class="form-field" style="grid-column:1 / -1;margin-top:4px;padding:12px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--line);margin-bottom:0;">
+              <div style="font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:8px;">연간 세금 월할 반영 (1년치 입력 → ÷12 자동 차감)</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <div>
+                  <label class="form-label" for="cTaxIncomeYr" style="font-size:12px;">연간 종소세 (만원)</label>
+                  <input class="form-input calc-in" id="cTaxIncomeYr" data-key="jjd_calc_tax_income_yr" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                </div>
+                <div>
+                  <label class="form-label" for="cTaxVatYr" style="font-size:12px;">연간 부가세 (만원)</label>
+                  <input class="form-input calc-in" id="cTaxVatYr" data-key="jjd_calc_tax_vat_yr" type="number" min="0" inputmode="decimal" placeholder="0" style="min-height:40px;padding:8px 10px;font-size:14px;">
+                </div>
+              </div>
+              <div id="taxMonthlyPreview" style="margin-top:8px;font-size:12.5px;font-weight:700;color:var(--civic);">월할 세금 적립액: 0원</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:14px;">
+        <h2 class="sub-title" style="margin-bottom:8px;">핵심 비율 진단</h2>
+        <div id="calcBars" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-soft" type="button" data-go="services">원가 절감 서비스 보기 (물류·세무·노무)</button>
+          <button class="btn btn-outline-white" style="color:var(--signal);border-color:var(--signal);background:var(--signal-soft);" type="button" data-go="price">비싼 단가·견적 제보하기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICE REPORT (가격 비교·고가 제보) -->
+  <div class="tab-panel" id="panel-price">
+    <div class="container">
+      <div class="page-head">
+        <span class="badge signal" style="margin-bottom:8px;">가격 감시 · 고가 제보</span>
+        <h1 class="page-title">타사 대비 가격 비교·제보</h1>
+        <p class="page-sub">다른 곳과 비교해 과도하게 비싼 견적이나 단가를 발견하셨나요? 두 금액을 입력하면 차액을 자동으로 계산해 기록합니다.</p>
+      </div>
+
+      <div class="board-grid">
+        <form class="panel" id="priceForm">
+          <div class="form-field">
+            <label class="form-label" for="priceCat">품목 · 서비스 분야</label>
+            <select class="form-select" id="priceCat">
+              <option value="냉장·냉동 기사">냉장·냉동 기사 서비스</option>
+              <option value="전기공사">전기공사 서비스</option>
+              <option value="인터넷·TV·통신">인터넷·TV·통신 연결</option>
+              <option value="CCTV·보안">CCTV·보안 설치</option>
+              <option value="물류·유통(식자재)">물류·유통(식자재)</option>
+              <option value="인테리어">인테리어 서비스</option>
+              <option value="일용직">일용직 서비스</option>
+              <option value="세무·노무">세무사·노무사 서비스</option>
+              <option value="명함·전단지">명함·전단지 서비스</option>
+              <option value="신규창업">신규창업 서비스</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="priceItem">품목명 / 작업 내용</label>
+            <input class="form-input" id="priceItem" type="text" maxlength="60" placeholder="예: 업소용 냉동고 콤프 교체, CCTV 4대 설치">
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="form-field">
+              <label class="form-label" for="priceRef">비교 기준가 (원)</label>
+              <input class="form-input" id="priceRef" type="number" min="0" inputmode="numeric" placeholder="예: 350000">
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="priceHigh">제보 금액 (원)</label>
+              <input class="form-input" id="priceHigh" type="number" min="0" inputmode="numeric" placeholder="예: 550000">
+            </div>
+          </div>
+          <div class="svc-point" id="priceDiffPreview" style="margin-bottom:12px;display:none;"></div>
+          <div class="form-field">
+            <label class="form-label" for="pricePlace">비교 업체 / 지역 (선택)</label>
+            <input class="form-input" id="pricePlace" type="text" maxlength="60" placeholder="예: 강남권 출장업체, 기존 식자재 납품처">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="priceNote">상세 내용</label>
+            <textarea class="form-textarea" id="priceNote" maxlength="300" placeholder="같은 조건인데 어떤 항목이 더 비쌌는지 적어 주세요."></textarea>
+          </div>
+          <button class="btn btn-signal" type="submit" style="width:100%;">
+            <svg class="glyph" style="width:18px;height:18px;" aria-hidden="true"><use href="#glyph-alert-circle"></use></svg>
+            고가 견적 제보하기
+          </button>
+          <div class="form-msg" id="priceFormMsg" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="post-list" id="priceList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHTS (핵심 4대 권리) -->
+  <div class="tab-panel" id="panel-rights">
+    <div class="container">
+      <div class="page-head">
+        <span class="badge" style="margin-bottom:8px;">자정당 정책 카테고리</span>
+        <h1 class="page-title">핵심 4대 권리</h1>
+        <p class="page-sub">각 항목을 눌러 현재 문제, 자정당의 요구 기준, 지금 바로 써먹을 대처 팁을 확인하세요.</p>
+      </div>
+
+      <div class="rights-grid">
+        <article class="right-card open">
+          <button class="right-trigger" type="button" aria-expanded="true">
+            <div class="right-left">
+              <div class="right-idx">01</div>
+              <div>
+                <h3 class="right-title">플랫폼·배달 수수료 투명화</h3>
+                <p class="right-summary">중개·결제·배달비 분리 공시와 일방적 요금 변경 제한</p>
+              </div>
+            </div>
+            <svg class="glyph right-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+          </button>
+          <div class="right-body">
+            <div class="detail-block">
+              <div class="detail-label problem">현재 문제</div>
+              <p class="detail-text">매출이 올라도 중개수수료, 배달비, 광고비, 할인 분담금이 복잡하게 겹쳐 실제 손에 쥐는 수익을 계산하기 어렵습니다.</p>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">자정당의 요구</div>
+              <p class="detail-text">수수료·광고비 항목별 세부 내역 투명 공개, 상생 수수료율 상한 도입, 약관·수수료 변경 시 사전 협의 의무화를 추진합니다.</p>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label tip">지금 바로 대처</div>
+              <p class="detail-text">배달 정산서에서 총매출 대비 실제 입금액 비율을 월 1회 꼭 따로 기록해 두세요.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="right-card">
+          <button class="right-trigger" type="button" aria-expanded="false">
+            <div class="right-left">
+              <div class="right-idx">02</div>
+              <div>
+                <h3 class="right-title">상가 임대차·권리금 보호</h3>
+                <p class="right-summary">예측 가능한 임대료와 관리비 투명화, 권리금 회수 보장</p>
+              </div>
+            </div>
+            <svg class="glyph right-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+          </button>
+          <div class="right-body">
+            <div class="detail-block">
+              <div class="detail-label problem">현재 문제</div>
+              <p class="detail-text">임대료 인상 상한을 피해 관리비를 과도하게 올리거나, 재계약·권리금 회수 과정에서 분쟁이 반복됩니다.</p>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">자정당의 요구</div>
+              <p class="detail-text">상가 관리비 내역 서면 공개 의무화, 편법 인상 규제, 임대차 분쟁조정 절차를 신속·실효적으로 개선합니다.</p>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label tip">지금 바로 대처</div>
+              <p class="detail-text">재계약 시 보증금·차임 인상률과 함께 관리비 항목·금액 변동 여부를 문서로 남겨 확인하세요.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="right-card">
+          <button class="right-trigger" type="button" aria-expanded="false">
+            <div class="right-left">
+              <div class="right-idx">03</div>
+              <div>
+                <h3 class="right-title">악성 리뷰·허위 신고 방어권</h3>
+                <p class="right-summary">사실과 다른 리뷰에 대한 신속한 소명·임시조치 절차</p>
+              </div>
+            </div>
+            <svg class="glyph right-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+          </button>
+          <div class="right-body">
+            <div class="detail-block">
+              <div class="detail-label problem">현재 문제</div>
+              <p class="detail-text">실제 주문과 무관하거나 악의적·반복적인 리뷰가 올라와도 삭제나 임시조치까지 시간이 오래 걸려 매출 타격이 큽니다.</p>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">자정당의 요구</div>
+              <p class="detail-text">허위·협박성 리뷰에 대한 플랫폼 신속 임시조치, 상습 악성 계정 제재, 소상공인 무료 법률·분쟁 상담 연계를 요구합니다.</p>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label tip">지금 바로 대처</div>
+              <p class="detail-text">감정적 답글 대신 사실관계를 차분히 남기고, 주문번호·CCTV·통화기록 등 증빙을 캡처해 게시중단을 신청하세요.</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="right-card">
+          <button class="right-trigger" type="button" aria-expanded="false">
+            <div class="right-left">
+              <div class="right-idx">04</div>
+              <div>
+                <h3 class="right-title">금융·정책자금·세무 형평성</h3>
+                <p class="right-summary">현장에서 실제 쓰일 수 있는 저금리 운전자금과 비용 지원</p>
+              </div>
+            </div>
+            <svg class="glyph right-chev" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+          </button>
+          <div class="right-body">
+            <div class="detail-block">
+              <div class="detail-label problem">현재 문제</div>
+              <p class="detail-text">복잡한 서류와 짧은 접수 기간, 업종·매출 기준 때문에 정작 자금이 급한 일반 음식점·영세 매장은 놓치는 일이 많습니다.</p>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label">자정당의 요구</div>
+              <p class="detail-text">정책자금 신청 절차 간소화, 지자체 이차보전·운전자금 잔여 예산 실시간 공개, 공과금·배달비 실질 경감 지원을 추진합니다.</p>
+            </div>
+            <div class="detail-block">
+              <div class="detail-label tip">지금 바로 대처</div>
+              <p class="detail-text">연초 소진공·지자체 정책자금 공고 일정과 국세·지방세 완납증명서 등 기본 서류를 미리 챙겨 두세요.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT (자정당 소개·취지) -->
+  <div class="tab-panel" id="panel-about">
+    <div class="container">
+      <div class="page-head">
+        <span class="badge" style="margin-bottom:8px;">자정당 소개·취지</span>
+        <h1 class="page-title">현장에 필요한 일,<br>사장님 곁에서 직접 풉니다.</h1>
+        <p class="page-sub">자정당(자영업자를 위한 정당한 권리)은 말뿐인 간담회가 아니라, 현장에서 돈과 시간을 아껴 주는 실전 연대와 권리 운동을 지향합니다.</p>
+      </div>
+
+      <div class="info-grid three">
+        <div class="info-card">
+          <span class="badge">원칙 01</span>
+          <h3 class="info-title">투명한 거래·유통 구조</h3>
+          <p class="info-body">믿지 못할 식자재 유통과 깜깜이 수리·인테리어 견적을 바로잡고, 정당한 단가로 거래할 수 있는 기준을 세웁니다.</p>
+        </div>
+        <div class="info-card">
+          <span class="badge">원칙 02</span>
+          <h3 class="info-title">사장님 시간 절약</h3>
+          <p class="info-body">냉장·전기·일용직·세무·노무처럼 매번 급하게 찾던 서비스를 상황별 조합으로 묶어 한 번에 해결합니다.</p>
+        </div>
+        <div class="info-card">
+          <span class="badge">원칙 03</span>
+          <h3 class="info-title">정당한 권리 방어</h3>
+          <p class="info-body">배달 수수료, 임대차·관리비, 악성 리뷰, 정책자금 소외까지 개인이 감당하기 어려운 문제를 함께 모아 목소리를 냅니다.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:16px;">
+        <h2 class="sub-title">자정당이 연결하는 4대 현장 영역</h2>
+        <p class="info-body">1) <strong>긴급 시설 수리</strong>(냉장·냉동 기사, 전기공사) · 2) <strong>전문가 보호</strong>(세무사, 노무사) · 3) <strong>매일의 인력·물류·홍보</strong>(일용직, 투명 물류유통, 명함·전단지) · 4) <strong>창업·공간</strong>(신규창업, 인테리어).</p>
+        <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-civic" type="button" data-go="services">현장 서비스 보러가기</button>
+          <button class="btn btn-soft" type="button" data-go="board">의견 남기기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POLICY (지원금·정책 소식) -->
+  <div class="tab-panel" id="panel-policy">
+    <div class="container">
+      <div class="page-head">
+        <span class="badge amber" style="margin-bottom:8px;">지원금·정책 소식</span>
+        <h1 class="page-title">2027 정책자금 · 지원금 동향</h1>
+        <p class="page-sub">2026년 12월 26일 기준 확인된 주요 정책자금 일정입니다. 실제 공고문 게시 후 신청 조건을 반드시 다시 확인하세요.</p>
+      </div>
+
+      <div class="info-grid two">
+        <article class="info-card">
+          <span class="badge amber">공고 대기</span>
+          <h3 class="info-title">소진공 2027년 소상공인 정책자금 융자</h3>
+          <p class="info-body">연초 게시 예정(전년도 12월 30일 공고). 일반경영안정자금 등 일반 음식점 개인사업자가 확인해야 할 대표 정책자금입니다.</p>
+          <div class="info-foot">공식처: 소상공인시장진흥공단 (semas.or.kr)</div>
+        </article>
+
+        <article class="info-card">
+          <span class="badge amber">공고 대기</span>
+          <h3 class="info-title">서울시 · 서울신용보증재단 · 지자체 육성자금</h3>
+          <p class="info-body">전년도 서울시 중소기업육성자금은 1월 2일 공고됐습니다. 각 구청(예: 서초구) 이자지원·운전자금 잔여 예산을 연초에 빠르게 확인하세요.</p>
+          <div class="info-foot">공식처: 서울시 · 서울신보 · 관할 구청 홈페이지</div>
+        </article>
+
+        <article class="info-card">
+          <span class="badge muted">일반음식점 제외</span>
+          <h3 class="info-title">중진공 2027년 중소기업 정책자금 융자계획</h3>
+          <p class="info-body">2026-12-22 공고(제2026-686호)됐으나 일반 음식점 소상공인은 예외 업종 외 융자제한 대상입니다.</p>
+          <div class="info-foot">소상공인 대상 자금과 혼동하지 않도록 유의</div>
+        </article>
+
+        <article class="info-card">
+          <span class="badge ok">2027.07 예정</span>
+          <h3 class="info-title">소상공인 건강돌봄비 등 신규 지원</h3>
+          <p class="info-body">기존 경영안정 바우처(25만 원)는 2027년 예산에서 제외됐으며, 건강돌봄비(10만 원 이내) 등 신설 지원 일정이 안내될 예정입니다.</p>
+          <div class="info-foot">세부 지원 대상·시기 공고 발표 후 업데이트</div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARCHIVE (임대차·노무·세무 자료실) -->
+  <div class="tab-panel" id="panel-archive">
+    <div class="container">
+      <div class="page-head">
+        <span class="badge" style="margin-bottom:8px;">임대차·노무·세무 자료실</span>
+        <h1 class="page-title">계약·인력·세무 핵심 체크 가이드</h1>
+        <p class="page-sub">사장님이 분쟁이나 불필요한 비용을 피하기 위해 꼭 확인해야 할 실무 기준입니다.</p>
+      </div>
+
+      <div class="info-grid three">
+        <article class="info-card">
+          <span class="badge">임대차</span>
+          <h3 class="info-title">재계약 · 관리비 확인 포인트</h3>
+          <p class="info-body">임대료 인상률 법정 기준(5% 상한 등)뿐 아니라 관리비 항목과 부과 근거를 서면으로 요청해 편법 인상을 점검하세요. 권리금 회수 기회는 계약 만료 6개월 전부터 준비해야 합니다.</p>
+          <div class="info-foot">연계: 상가건물 임대차보호법</div>
+        </article>
+        <article class="info-card">
+          <span class="badge">노무</span>
+          <h3 class="info-title">직원 · 일용직 필수 서류</h3>
+          <p class="info-body">정규직·알바·단기 일용직 모두 근로계약서 작성·교부, 급여명세서 발급, 주휴수당·4대보험 적용 기준을 미리 정리해 두면 갑작스러운 노무 분쟁을 예방할 수 있습니다.</p>
+          <div class="info-foot">연계: 노무사 · 일용직 서비스</div>
+        </article>
+        <article class="info-card">
+          <span class="badge">세무</span>
+          <h3 class="info-title">부가세 · 배달매출 · 영중소 수수료</h3>
+          <p class="info-body">배달앱 정산금액이 아니라 총매출·수수료·할인액 분리 집계를 챙겨야 신고 오류를 줄일 수 있습니다. 반기별 영중소 카드 우대수수료 환급분도 꼭 대조하세요.</p>
+          <div class="info-foot">연계: 세무사 서비스</div>
+        </article>
+      </div>
+
+      <div class="panel" style="margin-top:16px;">
+        <h2 class="sub-title">전문가 상담이 필요하신가요?</h2>
+        <p class="info-body">현장 서비스 탭에서 <strong>세무사 서비스</strong>, <strong>노무사 서비스</strong>, <strong>신규 창업 서비스</strong>를 바로 선택해 연결 요청을 남기실 수 있습니다.</p>
+        <button class="btn btn-soft" type="button" data-go="services" style="margin-top:12px;">세무·노무 서비스 연결 보기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECK (우리 가게 권리 점검) -->
+  <div class="tab-panel" id="panel-check">
+    <div class="container">
+      <div class="page-head">
+        <span class="badge ok" style="margin-bottom:8px;">우리 가게 권리 점검</span>
+        <h1 class="page-title">자가점검 체크리스트</h1>
+        <p class="page-sub">놓치고 있는 권리나 불필요하게 새는 비용이 없는지 하나씩 눌러 체크하세요. 체크 내용은 자동 저장됩니다.</p>
+      </div>
+
+      <div class="panel">
+        <div class="prog-head">
+          <span class="prog-title">점검 진행률</span>
+          <span class="prog-count" id="chkCountText">0 / 6 완료 (0%)</span>
+        </div>
+        <div class="prog-bar" aria-hidden="true">
+          <div class="prog-fill" id="chkFill"></div>
+        </div>
+
+        <div class="chk-list" id="chkList">
+          <button class="chk-item" type="button" data-chk="jjd_chk_1">
+            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+            <span class="chk-text">배달앱 수수료·광고비 비중 확인<span class="chk-sub">배달 매출 대비 실지출 비율 월 1회 정산</span></span>
+          </button>
+          <button class="chk-item" type="button" data-chk="jjd_chk_2">
+            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+            <span class="chk-text">임대료 인상 상한·관리비 내역 점검<span class="chk-sub">계약 갱신 전 법정 기준 및 서면 내역 요청</span></span>
+          </button>
+          <button class="chk-item" type="button" data-chk="jjd_chk_3">
+            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+            <span class="chk-text">허위·악성 리뷰 대응 기준 마련<span class="chk-sub">증빙 캡처 및 플랫폼 임시 게시중단 절차 숙지</span></span>
+          </button>
+          <button class="chk-item" type="button" data-chk="jjd_chk_4">
+            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+            <span class="chk-text">정책자금·지자체 이자지원 공고 확인<span class="chk-sub">소진공·서울시·관할 구청 연초 접수 일정 체크</span></span>
+          </button>
+          <button class="chk-item" type="button" data-chk="jjd_chk_5">
+            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+            <span class="chk-text">영중소 카드 우대수수료 적용 확인<span class="chk-sub">매 반기 여신금융협회 환급·요율 변동 점검</span></span>
+          </button>
+          <button class="chk-item" type="button" data-chk="jjd_chk_6">
+            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+            <span class="chk-text">근로계약서·급여명세서 교부 점검<span class="chk-sub">불필요한 노무 분쟁 예방을 위한 필수 서류 확인</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOARD (현장 제안·불편 제보) -->
+  <div class="tab-panel" id="panel-board">
+    <div class="container">
+      <div class="page-head">
+        <span class="badge" style="margin-bottom:8px;">현장 제안 · 불편 제보</span>
+        <h1 class="page-title">현장 목소리 접수함</h1>
+        <p class="page-sub">사장님들이 직접 겪은 불합리한 유통구조, 수리·인테리어 피해, 수수료·리뷰 불편을 남겨 주세요.</p>
+      </div>
+
+      <div class="board-grid">
+        <form class="panel" id="postForm">
+          <div class="form-field">
+            <label class="form-label" for="postCat">분야</label>
+            <select class="form-select" id="postCat">
+              <option value="물류·유통">물류·유통(불공정 구조)</option>
+              <option value="현장 서비스">냉장·전기·인테리어·일용직</option>
+              <option value="수수료">플랫폼·배달 수수료</option>
+              <option value="임대차">상가 임대차·권리금</option>
+              <option value="리뷰">악성 리뷰·영업방해</option>
+              <option value="지원금">정책자금·세무·노무</option>
+              <option value="기타">기타 현장 제안</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="postTitle">제목</label>
+            <input class="form-input" id="postTitle" type="text" maxlength="60" placeholder="예: 식자재 유통 단가를 투명하게 비교하고 싶어요">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="postBody">내용</label>
+            <textarea class="form-textarea" id="postBody" maxlength="400" placeholder="현장에서 겪은 불편이나 원하시는 개선 방향을 적어 주세요."></textarea>
+          </div>
+          <button class="btn btn-civic" type="submit" style="width:100%;">
+            <svg class="glyph" style="width:18px;height:18px;" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+            제안 등록하기
+          </button>
+          <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="post-list" id="postList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- IDEAS (개선·추가 제안) -->
+  <div class="tab-panel" id="panel-ideas">
+    <div class="container">
+      <div class="page-head">
+        <span class="badge" style="margin-bottom:8px;">함께 키우는 자정당</span>
+        <h1 class="page-title">개선·추가 제안</h1>
+        <p class="page-sub">불편했던 점이나 자정당에 더 있었으면 하는 기능·서비스·지역을 자유롭게 남겨 주세요. 공감으로 우선순위를 함께 정합니다.</p>
+      </div>
+
+      <div class="board-grid">
+        <form class="panel" id="ideaForm">
+          <div class="form-field">
+            <label class="form-label" for="ideaCat">제안 유형</label>
+            <select class="form-select" id="ideaCat">
+              <option value="기능 추가">새 기능 추가</option>
+              <option value="사용성 개선">화면·사용성 개선</option>
+              <option value="서비스·지역 확대">서비스·지역 확대</option>
+              <option value="기타">기타 아이디어</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="ideaTitle">제목</label>
+            <input class="form-input" id="ideaTitle" type="text" maxlength="60" placeholder="예: 지난달과 수익률 비교 그래프가 있으면 좋겠어요">
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="ideaBody">내용</label>
+            <textarea class="form-textarea" id="ideaBody" maxlength="400" placeholder="어떻게 바뀌면 쓰기 더 편할지 짧게 적어 주세요."></textarea>
+          </div>
+          <button class="btn btn-civic" type="submit" style="width:100%;">
+            <svg class="glyph" style="width:18px;height:18px;" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+            개선·추가 제안 등록
+          </button>
+          <div class="form-msg" id="ideaFormMsg" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="post-list" id="ideaList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTICES (공지·활동 소식) -->
+  <div class="tab-panel" id="panel-notices">
+    <div class="container">
+      <div class="page-head">
+        <span class="badge" style="margin-bottom:8px;">공지·활동 소식</span>
+        <h1 class="page-title">자정당 공지사항</h1>
+        <p class="page-sub">홈페이지 개편, 신규 서비스 연결, 정책 소식 업데이트를 알려 드립니다.</p>
+      </div>
+
+      <div class="notice-list">
+        <div class="notice-row">
+          <div class="notice-meta">
+            <span class="badge signal">신규</span>
+            <span>2026.12.26</span>
+          </div>
+          <h3 class="notice-title">「현장서비스」 11종 및 추천 조합 패키지 오픈</h3>
+          <p class="notice-desc">냉장·냉동, 전기공사, 인터넷·TV 연결, CCTV 설치, 세무사, 노무사, 명함·전단지, 물류·유통, 신규창업, 인테리어, 일용직 서비스를 카테고리별로 묶고 오픈·운영·비용절감 조합을 구성했습니다.</p>
+        </div>
+        <div class="notice-row">
+          <div class="notice-meta">
+            <span class="badge">개편</span>
+            <span>2026.12.26</span>
+          </div>
+          <h3 class="notice-title">「자정당」 다중 카테고리 홈페이지 구조 개편</h3>
+          <p class="notice-desc">핵심 4대 권리를 별도 카테고리로 통합하고, 소개·취지, 지원금·정책, 임대차·자료실, 권리 점검, 현장 제안, 공지사항을 탭으로 분리했습니다.</p>
+        </div>
+        <div class="notice-row">
+          <div class="notice-meta">
+            <span class="badge muted">안내</span>
+            <span>2026.12.26</span>
+          </div>
+          <h3 class="notice-title">「자정당」 공식 홈페이지 오픈</h3>
+          <p class="notice-desc">자영업자를 위한 정당한 권리와 11가지 필수 현장서비스, 매장수익계산기, 가격 비교·제보 기능을 하나로 묶어 오픈했습니다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="cta-band">
+      <div style="width:100%;">
+        <div class="cta-band-title">공식 문의 · 제휴 안내</div>
+        <div class="cta-band-sub" style="margin-bottom:14px;">현장서비스 이용·업체 제휴·고가 견적 제보 등 궁금한 점은 아래 채널로 연락해 주세요.</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+          <div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;">
+            <div style="font-size:12px;font-weight:700;color:var(--ink-soft);">카카오톡 채널</div>
+            <div style="font-size:14.5px;font-weight:800;margin-top:3px;color:var(--ink);">채널 오픈 준비중</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;">
+            <div style="font-size:12px;font-weight:700;color:var(--ink-soft);">대표 전화</div>
+            <div style="font-size:14.5px;font-weight:800;margin-top:3px;color:var(--ink);">대표번호 등록 예정</div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;">
+            <div style="font-size:12px;font-weight:700;color:var(--ink-soft);">제휴·입점 문의 이메일</div>
+            <div style="font-size:14.5px;font-weight:800;margin-top:3px;color:var(--ink);">lsrid@hanmail.net</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container foot-inner">
+    <div class="foot-brand">자정당 · 자영업자를 위한 정당한 권리</div>
+    <div>© 2026 자정당 · 현장서비스 · 권리 보호 플랫폼 · <a href="privacy-policy.html" style="color:inherit;text-decoration:underline;">개인정보처리방침</a></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  const BUNDLES = [
+    {
+      id: "bundle-open",
+      badge: "추천 조합 01",
+      title: "오픈·리모델링 올인원 조합",
+      desc: "가게를 새로 열거나 리모델링할 때 추가금·누락·개업 지연 없이 한 번에 연결합니다.",
+      tags: ["신규창업", "인테리어", "전기공사", "인터넷·TV", "CCTV", "냉장·냉동", "명함·전단지"],
+      featured: true
+    },
+    {
+      id: "bundle-ops",
+      badge: "추천 조합 02",
+      title: "매장 운영·긴급 대응 조합",
+      desc: "영업 중 냉장고 고장, 누전·차단기 문제, 인터넷·CCTV 점검, 갑작스러운 결원을 빠르게 메우는 현장 대응 묶음입니다.",
+      tags: ["냉장·냉동", "전기공사", "인터넷·TV", "CCTV", "일용직"],
+      featured: false
+    },
+    {
+      id: "bundle-cost",
+      badge: "추천 조합 03",
+      title: "원가 절감·투명 경영 조합",
+      desc: "믿지 못할 유통구조로 새는 식자재 원가와 세무·노무 리스크를 동시에 줄이는 조합입니다.",
+      tags: ["물류·유통", "세무사", "노무사"],
+      featured: false
+    }
+  ];
+
+  const SERVICES = [
+    {
+      cat: "facility",
+      catLabel: "시설·통신·보안",
+      name: "냉장·냉동 기사 서비스",
+      desc: "영업 중 냉장고·냉동고·쇼케이스·제빙기 고장 시 빠른 출장과 투명한 부품·수리비 기준을 안내합니다.",
+      point: "식재료 폐기·영업 중단 최소화"
+    },
+    {
+      cat: "facility",
+      catLabel: "시설·통신·보안",
+      name: "전기공사 서비스",
+      desc: "누전·차단기 떨어짐, 주방 전력 증설, 조명·콘센트 교체까지 안전 기준에 맞춘 시공을 연결합니다.",
+      point: "사전 견적 기반·과잉 시공 방지"
+    },
+    {
+      cat: "facility",
+      catLabel: "시설·통신·보안",
+      name: "인터넷·TV·통신 연결",
+      desc: "매장 인터넷·와이파이·TV 연결과 포스·카드단말기·키오스크 통신선 정리를 투명한 약정 조건으로 연결합니다.",
+      point: "숨은 약정·불필요한 부가상품 제외"
+    },
+    {
+      cat: "facility",
+      catLabel: "시설·통신·보안",
+      name: "CCTV·보안 설치",
+      desc: "홀·주방·출입구·계산대 사각지대 없는 CCTV 설치와 모바일 실시간 확인, 녹화 저장 점검을 지원합니다.",
+      point: "분쟁·도난·악성 민원 증빙 확보"
+    },
+    {
+      cat: "expert",
+      catLabel: "세무·노무 전문가",
+      name: "세무사 서비스",
+      desc: "부가세·종소세 신고, 배달·카드 매출 누락 점검, 절세 전략과 정기 기장을 사장님 눈높이로 상담합니다.",
+      point: "세금 폭탄 예방·매입 증빙 정리"
+    },
+    {
+      cat: "expert",
+      catLabel: "세무·노무 전문가",
+      name: "노무사 서비스",
+      desc: "근로계약서, 주휴수당, 퇴직금, 4대보험 관리와 갑작스러운 노무 분쟁·노동청 대응을 돕습니다.",
+      point: "분쟁 예방 계약·실무 자문"
+    },
+    {
+      cat: "ops",
+      catLabel: "인력·물류·홍보",
+      name: "일용직 서비스",
+      desc: "주말·성수기·급한 결원 시 주방 보조·설거지·홀 서빙 단기 인력을 빠르게 연결합니다.",
+      point: "당일/단기 긴급 인력 공백 해소"
+    },
+    {
+      cat: "ops",
+      catLabel: "인력·물류·홍보",
+      name: "물류·유통 서비스",
+      desc: "기존의 믿지 못할 유통구조·깜깜이 마진을 개선해 투명한 단가와 믿을 수 있는 직거래 공급망을 지향합니다.",
+      point: "투명 단가·중간 거품 제거"
+    },
+    {
+      cat: "ops",
+      catLabel: "인력·물류·홍보",
+      name: "명함·전단지 서비스",
+      desc: "동네 홍보용 전단지, 매장 명함, 배너·메뉴판 제작을 합리적인 인쇄 단가와 깔끔한 디자인으로 지원합니다.",
+      point: "동네 단골·배달 재주문 홍보"
+    },
+    {
+      cat: "open",
+      catLabel: "신규창업·인테리어",
+      name: "신규 창업 서비스",
+      desc: "입지·상권 확인, 인허가 절차, 초기 설비 구매, 계약서 독소조항 점검까지 창업 첫 단추를 함께 챙깁니다.",
+      point: "초보 사장님 시행착오·낭비 방지"
+    },
+    {
+      cat: "open",
+      catLabel: "신규창업·인테리어",
+      name: "인테리어 서비스",
+      desc: "견적 부풀리기·공사 중 추가금 요구 없는 투명 시공과 주방 동선·덕트·배수 실전 설계를 연결합니다.",
+      point: "공사 내역서·추가금 기준 명확화"
+    }
+  ];
+
+  const SEED_POSTS = [
+    {
+      id: "seed-1",
+      cat: "물류·유통",
+      title: "식자재 유통 단가표를 투명하게 비교할 수 있게 해 주세요",
+      body: "같은 품목인데 거래처마다 단가 차이가 너무 크고 변동 이유도 알기 어렵습니다. 기준 단가 공개와 투명한 유통 연결이 시급합니다.",
+      date: "대표 사례",
+      example: true,
+      agrees: 18
+    },
+    {
+      id: "seed-2",
+      cat: "수수료",
+      title: "배달 매출 대비 실수수료·광고비 비율을 한눈에 보여 주세요",
+      body: "정산서마다 항목 이름이 달라 실제로 몇 %가 빠져나가는지 계산하기 어렵습니다. 주문 건별 실수령률 표기를 의무화해야 합니다.",
+      date: "대표 사례",
+      example: true,
+      agrees: 12
+    },
+    {
+      id: "seed-3",
+      cat: "리뷰",
+      title: "악의적 별점 테러 시 선임시조치 기준 마련",
+      body: "실제 사실과 다른 내용이나 협박성 리뷰는 소명 심사 동안이라도 우선 블라인드 처리하는 장치가 필요합니다.",
+      date: "대표 사례",
+      example: true,
+      agrees: 9
+    }
+  ];
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+  }
+
+  function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function safeRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // Tabs (sessionStorage per-device)
+  const tabBtns = Array.from(document.querySelectorAll(".tab-btn"));
+  const tabPanels = Array.from(document.querySelectorAll(".tab-panel"));
+  function activateTab(name, scrollTop = true) {
+    if (!document.getElementById("panel-" + name)) name = "home";
+    tabBtns.forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+    tabPanels.forEach(p => p.classList.toggle("active", p.id === "panel-" + name));
+    const activeBtn = tabBtns.find(b => b.dataset.tab === name);
+    if (activeBtn && activeBtn.scrollIntoView) {
+      activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+    try { sessionStorage.setItem("jjd_active_tab", name); } catch (e) {}
+    if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  tabBtns.forEach(b => b.addEventListener("click", () => activateTab(b.dataset.tab)));
+  document.querySelectorAll("[data-go]").forEach(el => {
+    el.addEventListener("click", () => activateTab(el.dataset.go));
+  });
+
+  // Pledge
+  const pledgeBtn = document.getElementById("pledgeBtn");
+  const pledgeBtnText = document.getElementById("pledgeBtnText");
+  const pledgeCount = document.getElementById("pledgeCount");
+  const headerPledgeBtn = document.getElementById("headerPledgeBtn");
+  function renderPledge() {
+    const signed = safeGet("jjd_signed") === "1";
+    pledgeCount.textContent = (signed ? 1 : 0) + "명";
+    pledgeBtn.classList.toggle("btn-signed", signed);
+    pledgeBtn.classList.toggle("btn-signal", !signed);
+    pledgeBtnText.textContent = signed ? "지지 참여 완료 (취소)" : "지지 참여하기";
+    headerPledgeBtn.classList.toggle("signed", signed);
+    headerPledgeBtn.textContent = signed ? "지지 완료" : "지지 참여";
+  }
+  function togglePledge() {
+    const next = safeGet("jjd_signed") === "1" ? "0" : "1";
+    safeSet("jjd_signed", next);
+    renderPledge();
+    showToast(next === "1" ? "지지 참여가 기록됐습니다." : "지지 참여를 취소했습니다.");
+  }
+  pledgeBtn.addEventListener("click", togglePledge);
+  headerPledgeBtn.addEventListener("click", togglePledge);
+  renderPledge();
+
+  // Bundles
+  function bundleHtml(b) {
+    return `
+      <article class="bundle-card ${b.featured ? "featured" : ""}">
+        <span class="badge ${b.featured ? "signal" : ""}">${escapeHtml(b.badge)}</span>
+        <h3 class="bundle-title">${escapeHtml(b.title)}</h3>
+        <p class="bundle-desc">${escapeHtml(b.desc)}</p>
+        <div class="bundle-tags">
+          ${b.tags.map(t => `<span class="mini-tag">${escapeHtml(t)}</span>`).join("")}
+        </div>
+        <button class="btn ${b.featured ? "btn-civic" : "btn-soft"}" type="button" data-pick-svc="${escapeHtml(b.title)}">이 조합으로 연결 요청</button>
+      </article>
+    `;
+  }
+  document.getElementById("homeBundles").innerHTML = BUNDLES.map(bundleHtml).join("");
+  document.getElementById("serviceBundles").innerHTML = BUNDLES.map(bundleHtml).join("");
+
+  // Services grid
+  const svcGrid = document.getElementById("svcGrid");
+  let currentFilter = "all";
+  function renderServices() {
+    const list = currentFilter === "all" ? SERVICES : SERVICES.filter(s => s.cat === currentFilter);
+    svcGrid.innerHTML = list.map(s => `
+      <article class="svc-card">
+        <div class="svc-top">
+          <span class="badge muted">${escapeHtml(s.catLabel)}</span>
+        </div>
+        <h3 class="svc-name">${escapeHtml(s.name)}</h3>
+        <p class="svc-desc">${escapeHtml(s.desc)}</p>
+        <div class="svc-point">${escapeHtml(s.point)}</div>
+        <button class="svc-btn" type="button" data-pick-svc="${escapeHtml(s.name)}">연결 요청하기</button>
+      </article>
+    `).join("");
+    bindPickButtons();
+  }
+
+  document.querySelectorAll("#svcFilters .chip").forEach(chip => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("#svcFilters .chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentFilter = chip.dataset.filter;
+      renderServices();
+    });
+  });
+
+  function bindPickButtons() {
+    document.querySelectorAll("[data-pick-svc]").forEach(btn => {
+      if (btn.dataset.bound) return;
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", () => {
+        const picked = btn.dataset.pickSvc;
+        activateTab("services", false);
+        const input = document.getElementById("reqService");
+        input.value = picked;
+        const box = document.getElementById("svcReqPanel");
+        setTimeout(() => {
+          box.scrollIntoView({ behavior: "smooth", block: "center" });
+          document.getElementById("reqNote").focus();
+        }, 120);
+        showToast(`"${picked}" 항목이 선택됐습니다.`);
+      });
+    });
+  }
+  renderServices();
+  bindPickButtons();
+
+  // Service requests (localStorage: jjd_svc_req_<id>)
+  const svcReqForm = document.getElementById("svcReqForm");
+  const svcReqMsg = document.getElementById("svcReqMsg");
+  const svcReqList = document.getElementById("svcReqList");
+  const reqCountBadge = document.getElementById("reqCountBadge");
+
+  function getSvcRequests() {
+    const items = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("jjd_svc_req_")) {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          if (parsed && parsed.id && parsed.service) items.push(parsed);
+        }
+      }
+    } catch (e) {}
+    items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    return items;
+  }
+
+  function renderSvcRequests() {
+    const reqs = getSvcRequests();
+    reqCountBadge.textContent = `접수 ${reqs.length}건`;
+    svcReqList.innerHTML = reqs.map(r => `
+      <article class="post-card">
+        <div class="post-top">
+          <span class="badge ok">연결 요청됨</span>
+          <button class="post-del" type="button" data-del-req="${escapeHtml(r.id)}">삭제</button>
+        </div>
+        <h3 class="post-title">${escapeHtml(r.service)}</h3>
+        ${r.store ? `<p class="post-body" style="font-weight:700;color:var(--ink);margin-bottom:2px;">${escapeHtml(r.store)}</p>` : ""}
+        <p class="post-body">${escapeHtml(r.note || "상세 메모 없음")}</p>
+        <div class="post-foot"><span>${escapeHtml(r.date)}</span></div>
+      </article>
+    `).join("");
+
+    svcReqList.querySelectorAll("[data-del-req]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        safeRemove("jjd_svc_req_" + btn.dataset.delReq);
+        renderSvcRequests();
+        showToast("요청을 삭제했습니다.");
+      });
+    });
+  }
+
+  svcReqForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const service = document.getElementById("reqService").value.trim();
+    const store = document.getElementById("reqStore").value.trim();
+    const note = document.getElementById("reqNote").value.trim();
+    if (!service) {
+      svcReqMsg.className = "form-msg err";
+      svcReqMsg.textContent = "필요한 서비스나 조합을 선택하거나 입력해 주세요.";
+      return;
+    }
+    const now = new Date();
+    const id = "r" + now.getTime();
+    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+    safeSet("jjd_svc_req_" + id, JSON.stringify({ id, service, store, note, date: dateStr, ts: now.getTime() }));
+    document.getElementById("reqService").value = "";
+    document.getElementById("reqStore").value = "";
+    document.getElementById("reqNote").value = "";
+    svcReqMsg.className = "form-msg";
+    svcReqMsg.textContent = "연결 요청이 저장됐습니다.";
+    renderSvcRequests();
+    showToast("연결 요청을 저장했습니다.");
+  });
+  renderSvcRequests();
+
+  // AI Free Marketing Copy Generator
+  const aiMktForm = document.getElementById("aiMktForm");
+  const aiMktOut = document.getElementById("aiMktOut");
+  const aiMktMsg = document.getElementById("aiMktMsg");
+
+  function buildAiCopies(platform, store, area, menu, tone) {
+    const loc = area ? area + " " : "";
+    const tagLoc = area ? "#" + area.replace(/\s+/g, "") + " " : "";
+    const tagStore = "#" + store.replace(/\s+/g, "");
+    const endWarm = tone === "polite" ? "정성껏 준비해 기다리겠습니다." : tone === "short" ? "지금 바로 오세요!" : "따뜻하게 준비해 둘게요.";
+    const openLine = tone === "polite" ? `안녕하세요, ${loc}${store}입니다.` : tone === "short" ? `${loc}${store} 소식!` : `${loc}이웃님들, ${store}입니다.`;
+
+    if (platform === "review") {
+      return [
+        { label: "정성 감사형", text: `${openLine} 소중한 리뷰 남겨 주셔서 진심으로 감사드립니다. ${menu} 맛을 좋게 느껴 주셨다니 큰 힘이 됩니다. 다음에도 변함없는 맛으로 ${endWarm}` },
+        { label: "단골 유도형", text: `${store}를 찾아 주셔서 정말 감사합니다. 늘 ${menu}만큼은 아낌없이 준비하고 있어요. 다음 방문 때도 기분 좋은 한 끼 되시도록 ${endWarm}` },
+        { label: "짧은 핵심형", text: `소중한 별점과 후기 감사합니다! ${menu}, 늘 정성스럽게 준비하겠습니다. 또 찾아 주세요!` }
+      ];
+    }
+    if (platform === "insta") {
+      return [
+        { label: "감성·동네형", text: `${openLine}\n오늘도 ${menu} 제대로 준비했습니다.\n바쁜 하루, 든든한 한 끼 필요하실 때 편하게 들러 주세요.\n${endWarm}\n\n${tagLoc}${tagStore} #동네맛집 #오늘뭐먹지` },
+        { label: "핵심 요약형", text: `📍 ${loc}${store}\n✨ ${menu}\n\n고민하지 마시고 오늘 식사는 여기로 정하세요!\n${endWarm}\n\n${tagLoc}${tagStore} #추천맛집 #포장가능` },
+        { label: "이벤트·방문유도형", text: `${loc}에서 제대로 된 한 끼 찾으신다면 ${store}!\n${menu}로 정성 가득 채워 드립니다.\n인스타 보고 오셨다고 편하게 말씀해 주세요.\n\n${tagLoc}${tagStore} #단골맛집 #로컬맛집` }
+      ];
+    }
+    if (platform === "naver") {
+      return [
+        { label: "검색 키워드형", text: `[${loc}${store}] ${menu}\n${openLine} 항상 신선한 재료와 한결같은 맛으로 ${endWarm} 방문·포장·예약 모두 환영합니다.` },
+        { label: "신뢰·안내형", text: `${loc}${store} 새소식 안내드립니다.\n대표 메뉴와 강점: ${menu}\n깨끗한 위생과 정직한 양으로 보답하겠습니다.` },
+        { label: "짧은 공지형", text: `${loc}${store} 오늘도 정상 영업합니다! ${menu} 준비 완료됐으니 편하게 방문해 주세요.` }
+      ];
+    }
+    if (platform === "sms") {
+      return [
+        { label: "단골 안부형", text: `${openLine} 요즘 날씨에 생각나는 ${menu} 정성껏 준비했습니다. 언제든 편하게 들러 주세요! ${endWarm}` },
+        { label: "혜택·재방문형", text: `[${store}] 단골님께 인사드립니다. ${menu} 맛보러 들러 주세요. 예약·포장 문의 언제든 환영합니다!` },
+        { label: "짧은 문자형", text: `[${loc}${store}] ${menu} 준비 완료! 오늘 식사 필요하실 때 편하게 연락 주세요.` }
+      ];
+    }
+    // daangn default
+    return [
+      { label: "당근 친근형", text: `${openLine}\n오늘도 ${menu} 맛있게 준비했습니다.\n${loc} 근처에서 든든한 한 끼 생각나실 때 들러 주세요. ${endWarm}` },
+      { label: "당근 솔직형", text: `${loc} 이웃님들께 소개합니다!\n${store}의 자랑은 바로 '${menu}'입니다.\n부담 없이 들러 맛보시고 솔직한 의견도 들려주세요.` },
+      { label: "당근 짧은형", text: `[${loc}${store}] ${menu} 정상 영업 중입니다! 포장·방문 모두 편하게 이용해 주세요.` }
+    ];
+  }
+
+  aiMktForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const platform = document.getElementById("aiPlatform").value;
+    const store = document.getElementById("aiStore").value.trim() || "우리 가게";
+    const area = document.getElementById("aiArea").value.trim();
+    const menu = document.getElementById("aiMenu").value.trim() || "신선한 재료와 정성 가득한 대표 메뉴";
+    const tone = document.getElementById("aiTone").value;
+
+    const copies = buildAiCopies(platform, store, area, menu, tone);
+    aiMktOut.innerHTML = copies.map(c => `
+      <article class="post-card">
+        <div class="post-top">
+          <span class="badge">${escapeHtml(c.label)}</span>
+          <span style="font-size:12px;color:var(--ink-soft);font-weight:600;">길게 눌러 복사</span>
+        </div>
+        <p class="post-body" style="white-space:pre-line;color:var(--ink);margin-top:4px;user-select:text;-webkit-user-select:text;">${escapeHtml(c.text)}</p>
+      </article>
+    `).join("");
+    aiMktMsg.className = "form-msg";
+    aiMktMsg.textContent = "문구 3가지를 만들었습니다. 문구를 길게 눌러 복사해 쓰세요!";
+  });
+
+  // Profit Calculator (localStorage per input: jjd_calc_*)
+  const calcInputs = Array.from(document.querySelectorAll(".calc-in"));
+  const calcTotalSalesEl = document.getElementById("calcTotalSales");
+  const calcTotalCostEl = document.getElementById("calcTotalCost");
+  const calcNetProfitEl = document.getElementById("calcNetProfit");
+  const calcSummaryLine = document.getElementById("calcSummaryLine");
+  const calcBars = document.getElementById("calcBars");
+  const homeCalcMeta = document.getElementById("homeCalcMeta");
+
+  function fmtMan(v) {
+    if (!v) return "0원";
+    return Number(v).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "만원";
+  }
+
+  function renderCalc() {
+    const val = id => Math.max(0, Number(document.getElementById(id).value) || 0);
+    const hall = val("cHall");
+    const baemin = val("cBaemin");
+    const coupang = val("cCoupang");
+    const delivSales = baemin + coupang;
+    const totalSales = hall + delivSales;
+
+    const food = val("cFood");
+    const labor = val("cLabor");
+    const rent = val("cRent");
+    const delivFee = val("cDelivFee");
+    const util = val("cUtil");
+    const etc = val("cEtc");
+    const insPension = val("cInsPension");
+    const insHealth = val("cInsHealth");
+    const insEtc = val("cInsEtc");
+    const insTotal = insPension + insHealth + insEtc;
+    const insPreviewEl = document.getElementById("insMonthlyPreview");
+    if (insPreviewEl) {
+      if (insTotal > 0) {
+        insPreviewEl.textContent = `월 보험료 합계: ${fmtMan(Math.round(insTotal * 10) / 10)} (연금 ${fmtMan(insPension)} + 건강 ${fmtMan(insHealth)} + 기타 ${fmtMan(insEtc)})`;
+      } else {
+        insPreviewEl.textContent = "월 보험료 합계: 0원";
+      }
+    }
+    const taxIncomeYr = val("cTaxIncomeYr");
+    const taxVatYr = val("cTaxVatYr");
+    const taxIncomeMo = taxIncomeYr / 12;
+    const taxVatMo = taxVatYr / 12;
+    const taxMonthly = taxIncomeMo + taxVatMo;
+    const taxPreviewEl = document.getElementById("taxMonthlyPreview");
+    if (taxPreviewEl) {
+      if (taxMonthly > 0) {
+        taxPreviewEl.textContent = `월할 세금 적립액: ${fmtMan(Math.round(taxMonthly * 10) / 10)} (종소세 ${fmtMan(Math.round(taxIncomeMo * 10) / 10)} + 부가세 ${fmtMan(Math.round(taxVatMo * 10) / 10)})`;
+      } else {
+        taxPreviewEl.textContent = "월할 세금 적립액: 0원";
+      }
+    }
+    const totalCost = food + labor + rent + delivFee + util + etc + insTotal + taxMonthly;
+    const net = totalSales - totalCost;
+    const margin = totalSales > 0 ? (net / totalSales) * 100 : 0;
+    const delivRate = delivSales > 0 ? (delivFee / delivSales) * 100 : 0;
+
+    calcTotalSalesEl.textContent = fmtMan(totalSales);
+    calcTotalCostEl.textContent = fmtMan(Math.round(totalCost * 10) / 10);
+    calcNetProfitEl.textContent = fmtMan(Math.round(net * 10) / 10);
+    calcNetProfitEl.style.color = net < 0 ? "#FCA5A5" : "#FFD166";
+
+    if (totalSales > 0) {
+      let msg = `순수익률 ${margin.toFixed(1)}%`;
+      if (insTotal > 0) msg += ` · 보험료 ${fmtMan(Math.round(insTotal * 10) / 10)}`;
+      if (taxMonthly > 0) msg += ` · 월 세금적립 ${fmtMan(Math.round(taxMonthly * 10) / 10)}`;
+      if (delivSales > 0) msg += ` · 배달 수수료 비중 ${delivRate.toFixed(1)}%`;
+      calcSummaryLine.textContent = msg;
+      if (homeCalcMeta) homeCalcMeta.textContent = `순수익 ${fmtMan(Math.round(net * 10) / 10)} (${margin.toFixed(1)}%)`;
+    } else {
+      calcSummaryLine.textContent = "숫자를 입력하면 수익률과 비용 비중이 표시됩니다.";
+      if (homeCalcMeta) homeCalcMeta.textContent = "매출·비용·순수익 자동 계산";
+    }
+
+    const rows = [
+      { label: "식재료비", v: food, color: "#1543A8" },
+      { label: "인건비·일용직", v: labor, color: "#2563EB" },
+      { label: "임대료·관리비", v: rent, color: "#0F7A4A" },
+      { label: "배달 수수료·광고", v: delivFee, color: "#D93829" },
+      { label: "보험료(연금·건강·기타)", v: Math.round(insTotal * 10) / 10, color: "#0891B2" },
+      { label: "세금 월할(종소세·부가세)", v: Math.round(taxMonthly * 10) / 10, color: "#7C3AED" },
+      { label: "공과금·통신", v: util, color: "#B4690E" },
+      { label: "기타·소모품", v: etc, color: "#6B7280" }
+    ];
+    calcBars.innerHTML = rows.map(r => {
+      const pct = totalSales > 0 ? Math.min(100, (r.v / totalSales) * 100) : 0;
+      const share = totalSales > 0 ? ((r.v / totalSales) * 100).toFixed(1) + "%" : "0.0%";
+      return `
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:4px;">
+            <span>${r.label}</span>
+            <span>${fmtMan(r.v)} <span style="color:var(--ink-soft);font-weight:600;">(매출 대비 ${share})</span></span>
+          </div>
+          <div style="height:8px;background:var(--surface-alt);border-radius:999px;overflow:hidden;">
+            <div style="height:100%;width:${pct}%;background:${r.color};border-radius:999px;transition:width 0.2s;"></div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  calcInputs.forEach(input => {
+    const saved = safeGet(input.dataset.key);
+    if (saved !== null && saved !== "") input.value = saved;
+    input.addEventListener("input", () => {
+      safeSet(input.dataset.key, input.value);
+      renderCalc();
+    });
+  });
+
+  // Food subcategory breakdown
+  const foodDetailToggle = document.getElementById("foodDetailToggle");
+  const foodDetailBox = document.getElementById("foodDetailBox");
+  const foodSubInputs = Array.from(document.querySelectorAll(".food-sub-in"));
+  const foodSubSummary = document.getElementById("foodSubSummary");
+  const cFoodInput = document.getElementById("cFood");
+
+  function setFoodBoxOpen(open) {
+    foodDetailBox.style.display = open ? "block" : "none";
+    foodDetailToggle.textContent = open ? "세부 항목 접기 ▴" : "세부 항목 열기 ▾";
+  }
+
+  foodDetailToggle.addEventListener("click", () => {
+    setFoodBoxOpen(foodDetailBox.style.display === "none");
+  });
+
+  cFoodInput.addEventListener("click", () => {
+    if (foodDetailBox.style.display === "none") setFoodBoxOpen(true);
+  });
+
+  function syncFoodSub(writeTotal) {
+    let sum = 0;
+    let hasAny = false;
+    foodSubInputs.forEach(inp => {
+      const v = Math.max(0, Number(inp.value) || 0);
+      if (inp.value !== "") hasAny = true;
+      sum += v;
+    });
+    if (hasAny && writeTotal) {
+      const rounded = Math.round(sum * 10) / 10;
+      cFoodInput.value = rounded;
+      safeSet("jjd_calc_food", String(rounded));
+    }
+    if (hasAny) {
+      foodSubSummary.textContent = `세부 합계: ${fmtMan(Math.round(sum * 10) / 10)}`;
+    } else {
+      foodSubSummary.textContent = "세부 항목을 입력하면 위 식재료비에 자동으로 합산됩니다.";
+    }
+    renderCalc();
+  }
+
+  let savedSubFound = false;
+  foodSubInputs.forEach(inp => {
+    const saved = safeGet(inp.dataset.fkey);
+    if (saved !== null && saved !== "") {
+      inp.value = saved;
+      savedSubFound = true;
+    }
+    inp.addEventListener("input", () => {
+      safeSet(inp.dataset.fkey, inp.value);
+      syncFoodSub(true);
+    });
+  });
+  if (savedSubFound) setFoodBoxOpen(true);
+  syncFoodSub(false);
+
+  document.getElementById("foodDetailClear").addEventListener("click", () => {
+    foodSubInputs.forEach(inp => {
+      inp.value = "";
+      safeRemove(inp.dataset.fkey);
+    });
+    syncFoodSub(false);
+    showToast("식재료 세부 항목을 비웠습니다.");
+  });
+
+  document.getElementById("calcResetBtn").addEventListener("click", () => {
+    calcInputs.forEach(input => {
+      input.value = "";
+      safeRemove(input.dataset.key);
+    });
+    foodSubInputs.forEach(inp => {
+      inp.value = "";
+      safeRemove(inp.dataset.fkey);
+    });
+    syncFoodSub(false);
+    renderCalc();
+    showToast("계산기 입력값을 초기화했습니다.");
+  });
+  renderCalc();
+
+  // Price reports (localStorage: jjd_price_<id>)
+  const SEED_PRICES = [
+    {
+      id: "pseed-1",
+      cat: "냉장·냉동 기사",
+      item: "업소용 냉장고 콤프레샤 교체",
+      refPrice: 450000,
+      highPrice: 720000,
+      place: "외부 긴급출장 비교 사례",
+      note: "동일 부품·출장 조건 대비 27만 원 높게 견적된 대표 사례입니다. 실제 견적서 비교 후 제보해 주세요.",
+      date: "대표 사례",
+      example: true
+    },
+    {
+      id: "pseed-2",
+      cat: "CCTV·보안",
+      item: "매장 CCTV 4대 설치 월정액",
+      refPrice: 35000,
+      highPrice: 68000,
+      place: "장기 약정 비교 사례",
+      note: "불필요한 부가 보안 상품이 포함돼 월 요금이 두 배 가까이 높게 청구된 대표 사례입니다.",
+      date: "대표 사례",
+      example: true
+    }
+  ];
+
+  const priceForm = document.getElementById("priceForm");
+  const priceRefEl = document.getElementById("priceRef");
+  const priceHighEl = document.getElementById("priceHigh");
+  const priceDiffPreview = document.getElementById("priceDiffPreview");
+  const priceFormMsg = document.getElementById("priceFormMsg");
+  const priceList = document.getElementById("priceList");
+  const homePriceMeta = document.getElementById("homePriceMeta");
+
+  function fmtWon(n) {
+    return Number(n || 0).toLocaleString("ko-KR") + "원";
+  }
+
+  function updateDiffPreview() {
+    const refVal = Number(priceRefEl.value);
+    const highVal = Number(priceHighEl.value);
+    if (refVal > 0 && highVal > 0) {
+      const diff = highVal - refVal;
+      const pct = Math.round((diff / refVal) * 100);
+      priceDiffPreview.style.display = "block";
+      if (diff > 0) {
+        priceDiffPreview.style.background = "var(--signal-soft)";
+        priceDiffPreview.style.color = "var(--signal)";
+        priceDiffPreview.textContent = `기준가보다 ${fmtWon(diff)} (+${pct}%) 더 비싼 견적입니다.`;
+      } else if (diff < 0) {
+        priceDiffPreview.style.background = "var(--ok-soft)";
+        priceDiffPreview.style.color = "var(--ok)";
+        priceDiffPreview.textContent = `기준가보다 ${fmtWon(Math.abs(diff))} (${pct}%) 저렴합니다.`;
+      } else {
+        priceDiffPreview.style.background = "var(--surface-alt)";
+        priceDiffPreview.style.color = "var(--ink-muted)";
+        priceDiffPreview.textContent = "기준가와 금액이 같습니다.";
+      }
+    } else {
+      priceDiffPreview.style.display = "none";
+    }
+  }
+  priceRefEl.addEventListener("input", updateDiffPreview);
+  priceHighEl.addEventListener("input", updateDiffPreview);
+
+  function getUserPrices() {
+    const items = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("jjd_price_")) {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          if (parsed && parsed.id && parsed.item) items.push(parsed);
+        }
+      }
+    } catch (e) {}
+    items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    return items;
+  }
+
+  function renderPrices() {
+    const all = [...getUserPrices(), ...SEED_PRICES];
+    if (homePriceMeta) homePriceMeta.textContent = `제보 ${all.length}건 · 차액 자동 계산`;
+    priceList.innerHTML = all.map(p => {
+      const diff = Number(p.highPrice || 0) - Number(p.refPrice || 0);
+      const pct = p.refPrice > 0 ? Math.round((diff / p.refPrice) * 100) : 0;
+      const diffBadge = diff > 0
+        ? `<span class="badge signal">+${fmtWon(diff)} (${pct}%)</span>`
+        : `<span class="badge muted">${fmtWon(diff)}</span>`;
+      return `
+        <article class="post-card">
+          <div class="post-top">
+            <span class="badge ${p.example ? "muted" : ""}">${escapeHtml(p.cat)}${p.example ? " · 대표사례" : ""}</span>
+            ${p.example ? diffBadge : `<button class="post-del" type="button" data-del-price="${escapeHtml(p.id)}">삭제</button>`}
+          </div>
+          <h3 class="post-title">${escapeHtml(p.item)}</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 8px;font-size:13.5px;">
+            <span style="color:var(--ink-muted);">기준가 <strong>${fmtWon(p.refPrice)}</strong></span>
+            <span style="color:var(--ink-soft);">→</span>
+            <span style="color:var(--signal);">제보가 <strong>${fmtWon(p.highPrice)}</strong></span>
+            ${p.example ? "" : diffBadge}
+          </div>
+          ${p.place ? `<p class="post-body" style="font-weight:700;color:var(--ink);margin-bottom:2px;">${escapeHtml(p.place)}</p>` : ""}
+          <p class="post-body">${escapeHtml(p.note || "")}</p>
+          <div class="post-foot"><span>${escapeHtml(p.date || "")}</span></div>
+        </article>
+      `;
+    }).join("");
+
+    priceList.querySelectorAll("[data-del-price]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        safeRemove("jjd_price_" + btn.dataset.delPrice);
+        renderPrices();
+        showToast("제보를 삭제했습니다.");
+      });
+    });
+  }
+
+  priceForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const cat = document.getElementById("priceCat").value;
+    const item = document.getElementById("priceItem").value.trim();
+    const refPrice = Number(priceRefEl.value);
+    const highPrice = Number(priceHighEl.value);
+    const place = document.getElementById("pricePlace").value.trim();
+    const note = document.getElementById("priceNote").value.trim();
+    if (!item || !(refPrice > 0) || !(highPrice > 0)) {
+      priceFormMsg.className = "form-msg err";
+      priceFormMsg.textContent = "품목명과 기준가·제보 금액을 모두 입력해 주세요.";
+      return;
+    }
+    const now = new Date();
+    const id = "p" + now.getTime();
+    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+    safeSet("jjd_price_" + id, JSON.stringify({ id, cat, item, refPrice, highPrice, place, note, date: dateStr, ts: now.getTime() }));
+    document.getElementById("priceItem").value = "";
+    priceRefEl.value = "";
+    priceHighEl.value = "";
+    document.getElementById("pricePlace").value = "";
+    document.getElementById("priceNote").value = "";
+    priceDiffPreview.style.display = "none";
+    priceFormMsg.className = "form-msg";
+    priceFormMsg.textContent = "고가 견적 제보가 등록됐습니다.";
+    renderPrices();
+    showToast("고가 견적 제보를 등록했습니다.");
+  });
+  renderPrices();
+
+  // Rights accordion
+  document.querySelectorAll(".right-card").forEach(card => {
+    const btn = card.querySelector(".right-trigger");
+    btn.addEventListener("click", () => {
+      const willOpen = !card.classList.contains("open");
+      card.classList.toggle("open", willOpen);
+      btn.setAttribute("aria-expanded", String(willOpen));
+    });
+  });
+
+  // Checklist
+  const chkItems = Array.from(document.querySelectorAll(".chk-item"));
+  const chkCountText = document.getElementById("chkCountText");
+  const chkFill = document.getElementById("chkFill");
+  const homeCheckMeta = document.getElementById("homeCheckMeta");
+  function renderChecks() {
+    let done = 0;
+    chkItems.forEach(item => {
+      const isDone = safeGet(item.dataset.chk) === "1";
+      item.classList.toggle("done", isDone);
+      if (isDone) done++;
+    });
+    const total = chkItems.length;
+    const pct = Math.round((done / total) * 100);
+    chkCountText.textContent = `${done} / ${total} 완료 (${pct}%)`;
+    chkFill.style.width = pct + "%";
+    homeCheckMeta.textContent = `${done}/${total} 항목 완료`;
+  }
+  chkItems.forEach(item => {
+    item.addEventListener("click", () => {
+      const key = item.dataset.chk;
+      safeSet(key, safeGet(key) === "1" ? "0" : "1");
+      renderChecks();
+    });
+  });
+  renderChecks();
+
+  // Proposal board
+  const postList = document.getElementById("postList");
+  const postForm = document.getElementById("postForm");
+  const formMsg = document.getElementById("formMsg");
+  const homePostMeta = document.getElementById("homePostMeta");
+
+  function getUserPosts() {
+    const items = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("jjd_post_")) {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          if (parsed && parsed.id && parsed.title) items.push(parsed);
+        }
+      }
+    } catch (e) {}
+    items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    return items;
+  }
+
+  function renderPosts() {
+    const all = [...getUserPosts(), ...SEED_POSTS];
+    homePostMeta.textContent = `${all.length}건 등록됨`;
+    postList.innerHTML = all.map(p => {
+      const agreed = safeGet("jjd_agree_" + p.id) === "1";
+      const totalAgree = (p.agrees || 0) + (agreed ? 1 : 0);
+      return `
+        <article class="post-card">
+          <div class="post-top">
+            <span class="badge ${p.example ? "muted" : ""}">${escapeHtml(p.cat)}${p.example ? " · 대표사례" : ""}</span>
+            ${p.example ? "" : `<button class="post-del" type="button" data-del="${escapeHtml(p.id)}">삭제</button>`}
+          </div>
+          <h3 class="post-title">${escapeHtml(p.title)}</h3>
+          <p class="post-body">${escapeHtml(p.body)}</p>
+          <div class="post-foot">
+            <span>${escapeHtml(p.date || "")}</span>
+            <button class="agree-btn ${agreed ? "agreed" : ""}" type="button" data-agree="${escapeHtml(p.id)}">
+              <svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg>
+              공감 ${totalAgree}
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    postList.querySelectorAll("[data-agree]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = "jjd_agree_" + btn.dataset.agree;
+        safeSet(key, safeGet(key) === "1" ? "0" : "1");
+        renderPosts();
+      });
+    });
+
+    postList.querySelectorAll("[data-del]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.del;
+        safeRemove("jjd_post_" + id);
+        safeRemove("jjd_agree_" + id);
+        renderPosts();
+        showToast("제안을 삭제했습니다.");
+      });
+    });
+  }
+
+  postForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const cat = document.getElementById("postCat").value;
+    const title = document.getElementById("postTitle").value.trim();
+    const body = document.getElementById("postBody").value.trim();
+    if (!title || !body) {
+      formMsg.className = "form-msg err";
+      formMsg.textContent = "제목과 내용을 모두 입력해 주세요.";
+      return;
+    }
+    const now = new Date();
+    const id = "u" + now.getTime();
+    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+    safeSet("jjd_post_" + id, JSON.stringify({ id, cat, title, body, date: dateStr, ts: now.getTime(), agrees: 0 }));
+    document.getElementById("postTitle").value = "";
+    document.getElementById("postBody").value = "";
+    formMsg.className = "form-msg";
+    formMsg.textContent = "현장 제안이 등록됐습니다.";
+    renderPosts();
+    showToast("현장 제안을 등록했습니다.");
+  });
+  renderPosts();
+
+  // Ideas / Wishlist board (localStorage: jjd_idea_<id>, agrees: jjd_idea_agree_<id>)
+  const SEED_IDEAS = [
+    {
+      id: "iseed-1",
+      cat: "서비스·지역 확대",
+      title: "강남·송파·동작 등 확장 지역 오픈 알림",
+      body: "서초구 다음으로 열리는 지역을 미리 신청해 두고 오픈 시 바로 안내받을 수 있으면 좋겠습니다.",
+      date: "추천 아이디어",
+      example: true,
+      agrees: 14
+    },
+    {
+      id: "iseed-2",
+      cat: "기능 추가",
+      title: "매장수익계산기 월별 비교 (지난달 대비 증감)",
+      body: "이번 달 순수익과 식재료 비중이 지난달보다 올랐는지 내려갔는지 한눈에 비교해 볼 수 있는 기능을 제안합니다.",
+      date: "추천 아이디어",
+      example: true,
+      agrees: 11
+    },
+    {
+      id: "iseed-3",
+      cat: "사용성 개선",
+      title: "협력 업체 실제 이용 후기 · 견적 투명성 별점",
+      body: "냉장·전기·인테리어·일용직 이용 후 실제 청구 금액과 만족도를 확인할 수 있으면 더 믿고 쓸 수 있을 것 같습니다.",
+      date: "추천 아이디어",
+      example: true,
+      agrees: 9
+    }
+  ];
+
+  const ideaList = document.getElementById("ideaList");
+  const ideaForm = document.getElementById("ideaForm");
+  const ideaFormMsg = document.getElementById("ideaFormMsg");
+  const homeIdeaMeta = document.getElementById("homeIdeaMeta");
+
+  function getUserIdeas() {
+    const items = [];
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("jjd_idea_") && !k.startsWith("jjd_idea_agree_")) {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          if (parsed && parsed.id && parsed.title) items.push(parsed);
+        }
+      }
+    } catch (e) {}
+    items.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    return items;
+  }
+
+  function renderIdeas() {
+    const all = [...getUserIdeas(), ...SEED_IDEAS];
+    if (homeIdeaMeta) homeIdeaMeta.textContent = `아이디어 ${all.length}건 · 공감 투표`;
+    ideaList.innerHTML = all.map(p => {
+      const agreed = safeGet("jjd_idea_agree_" + p.id) === "1";
+      const totalAgree = (p.agrees || 0) + (agreed ? 1 : 0);
+      return `
+        <article class="post-card">
+          <div class="post-top">
+            <span class="badge ${p.example ? "muted" : ""}">${escapeHtml(p.cat)}${p.example ? " · 추천" : ""}</span>
+            ${p.example ? "" : `<button class="post-del" type="button" data-del-idea="${escapeHtml(p.id)}">삭제</button>`}
+          </div>
+          <h3 class="post-title">${escapeHtml(p.title)}</h3>
+          <p class="post-body">${escapeHtml(p.body)}</p>
+          <div class="post-foot">
+            <span>${escapeHtml(p.date || "")}</span>
+            <button class="agree-btn ${agreed ? "agreed" : ""}" type="button" data-agree-idea="${escapeHtml(p.id)}">
+              <svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg>
+              공감 ${totalAgree}
+            </button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    ideaList.querySelectorAll("[data-agree-idea]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = "jjd_idea_agree_" + btn.dataset.agreeIdea;
+        safeSet(key, safeGet(key) === "1" ? "0" : "1");
+        renderIdeas();
+      });
+    });
+
+    ideaList.querySelectorAll("[data-del-idea]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.delIdea;
+        safeRemove("jjd_idea_" + id);
+        safeRemove("jjd_idea_agree_" + id);
+        renderIdeas();
+        showToast("제안을 삭제했습니다.");
+      });
+    });
+  }
+
+  ideaForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const cat = document.getElementById("ideaCat").value;
+    const title = document.getElementById("ideaTitle").value.trim();
+    const body = document.getElementById("ideaBody").value.trim();
+    if (!title || !body) {
+      ideaFormMsg.className = "form-msg err";
+      ideaFormMsg.textContent = "제목과 내용을 모두 입력해 주세요.";
+      return;
+    }
+    const now = new Date();
+    const id = "i" + now.getTime();
+    const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, "0")}.${String(now.getDate()).padStart(2, "0")}`;
+    safeSet("jjd_idea_" + id, JSON.stringify({ id, cat, title, body, date: dateStr, ts: now.getTime(), agrees: 0 }));
+    document.getElementById("ideaTitle").value = "";
+    document.getElementById("ideaBody").value = "";
+    ideaFormMsg.className = "form-msg";
+    ideaFormMsg.textContent = "개선·추가 제안이 등록됐습니다.";
+    renderIdeas();
+    showToast("제안을 등록했습니다.");
+  });
+  renderIdeas();
+
+  // Restore last tab per device
+  try {
+    const savedTab = sessionStorage.getItem("jjd_active_tab");
+    if (savedTab) activateTab(savedTab, false);
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

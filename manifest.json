@@ -1,0 +1,18 @@
+{
+  "name": "자정당 · 자영업자를 위한 정당한 권리",
+  "short_name": "자정당",
+  "description": "현장서비스 11종, 고가 견적 제보, 매장수익계산기, AI 무료마케팅까지 한곳에",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1543A8",
+  "theme_color": "#1543A8",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
