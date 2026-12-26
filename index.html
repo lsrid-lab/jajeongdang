@@ -1349,9 +1349,6 @@ footer {
       <button class="tab-btn" type="button" data-tab="rights">핵심 4대 권리</button>
       <button class="tab-btn" type="button" data-tab="about">소개·취지</button>
       <button class="tab-btn" type="button" data-tab="policy">지원금·정책</button>
-      <button class="tab-btn" type="button" data-tab="archive">임대차·자료실</button>
-      <button class="tab-btn" type="button" data-tab="check">권리 점검</button>
-      <button class="tab-btn" type="button" data-tab="board">현장 제안</button>
       <button class="tab-btn" type="button" data-tab="ideas">개선·추가 제안</button>
       <button class="tab-btn" type="button" data-tab="notices">공지·소식</button>
     </nav>
@@ -1445,21 +1442,6 @@ footer {
           <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-wallet"></use></svg></span>
           <span class="hub-name">지원금·정책 소식</span>
           <span class="hub-meta">2027 정책자금·운전자금 흐름</span>
-        </button>
-        <button class="hub-card" type="button" data-go="archive">
-          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-book"></use></svg></span>
-          <span class="hub-name">임대차·노무·세무 자료실</span>
-          <span class="hub-meta">계약·급여·세무 핵심 체크</span>
-        </button>
-        <button class="hub-card" type="button" data-go="check">
-          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-check-circle"></use></svg></span>
-          <span class="hub-name">우리 가게 권리 점검</span>
-          <span class="hub-meta" id="homeCheckMeta">0/6 항목 완료</span>
-        </button>
-        <button class="hub-card" type="button" data-go="board">
-          <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-megaphone"></use></svg></span>
-          <span class="hub-name">현장 제안·불편 제보</span>
-          <span class="hub-meta" id="homePostMeta">3건 등록됨</span>
         </button>
         <button class="hub-card" type="button" data-go="ideas">
           <span class="hub-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></span>
@@ -2019,7 +2001,7 @@ footer {
         <p class="info-body">1) <strong>긴급 시설 수리</strong>(냉장·냉동 기사, 전기공사) · 2) <strong>전문가 보호</strong>(세무사, 노무사) · 3) <strong>매일의 인력·물류·홍보</strong>(일용직, 투명 물류유통, 명함·전단지) · 4) <strong>창업·공간</strong>(신규창업, 인테리어).</p>
         <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;">
           <button class="btn btn-civic" type="button" data-go="services">현장 서비스 보러가기</button>
-          <button class="btn btn-soft" type="button" data-go="board">의견 남기기</button>
+          <button class="btn btn-soft" type="button" data-go="ideas">의견 남기기</button>
         </div>
       </div>
     </div>
@@ -2066,134 +2048,6 @@ footer {
     </div>
   </div>
 
-  <!-- ARCHIVE (임대차·노무·세무 자료실) -->
-  <div class="tab-panel" id="panel-archive">
-    <div class="container">
-      <div class="page-head">
-        <span class="badge" style="margin-bottom:8px;">임대차·노무·세무 자료실</span>
-        <h1 class="page-title">계약·인력·세무 핵심 체크 가이드</h1>
-        <p class="page-sub">사장님이 분쟁이나 불필요한 비용을 피하기 위해 꼭 확인해야 할 실무 기준입니다.</p>
-      </div>
-
-      <div class="info-grid three">
-        <article class="info-card">
-          <span class="badge">임대차</span>
-          <h3 class="info-title">재계약 · 관리비 확인 포인트</h3>
-          <p class="info-body">임대료 인상률 법정 기준(5% 상한 등)뿐 아니라 관리비 항목과 부과 근거를 서면으로 요청해 편법 인상을 점검하세요. 권리금 회수 기회는 계약 만료 6개월 전부터 준비해야 합니다.</p>
-          <div class="info-foot">연계: 상가건물 임대차보호법</div>
-        </article>
-        <article class="info-card">
-          <span class="badge">노무</span>
-          <h3 class="info-title">직원 · 일용직 필수 서류</h3>
-          <p class="info-body">정규직·알바·단기 일용직 모두 근로계약서 작성·교부, 급여명세서 발급, 주휴수당·4대보험 적용 기준을 미리 정리해 두면 갑작스러운 노무 분쟁을 예방할 수 있습니다.</p>
-          <div class="info-foot">연계: 노무사 · 일용직 서비스</div>
-        </article>
-        <article class="info-card">
-          <span class="badge">세무</span>
-          <h3 class="info-title">부가세 · 배달매출 · 영중소 수수료</h3>
-          <p class="info-body">배달앱 정산금액이 아니라 총매출·수수료·할인액 분리 집계를 챙겨야 신고 오류를 줄일 수 있습니다. 반기별 영중소 카드 우대수수료 환급분도 꼭 대조하세요.</p>
-          <div class="info-foot">연계: 세무사 서비스</div>
-        </article>
-      </div>
-
-      <div class="panel" style="margin-top:16px;">
-        <h2 class="sub-title">전문가 상담이 필요하신가요?</h2>
-        <p class="info-body">현장 서비스 탭에서 <strong>세무사 서비스</strong>, <strong>노무사 서비스</strong>, <strong>신규 창업 서비스</strong>를 바로 선택해 연결 요청을 남기실 수 있습니다.</p>
-        <button class="btn btn-soft" type="button" data-go="services" style="margin-top:12px;">세무·노무 서비스 연결 보기</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CHECK (우리 가게 권리 점검) -->
-  <div class="tab-panel" id="panel-check">
-    <div class="container">
-      <div class="page-head">
-        <span class="badge ok" style="margin-bottom:8px;">우리 가게 권리 점검</span>
-        <h1 class="page-title">자가점검 체크리스트</h1>
-        <p class="page-sub">놓치고 있는 권리나 불필요하게 새는 비용이 없는지 하나씩 눌러 체크하세요. 체크 내용은 자동 저장됩니다.</p>
-      </div>
-
-      <div class="panel">
-        <div class="prog-head">
-          <span class="prog-title">점검 진행률</span>
-          <span class="prog-count" id="chkCountText">0 / 6 완료 (0%)</span>
-        </div>
-        <div class="prog-bar" aria-hidden="true">
-          <div class="prog-fill" id="chkFill"></div>
-        </div>
-
-        <div class="chk-list" id="chkList">
-          <button class="chk-item" type="button" data-chk="jjd_chk_1">
-            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
-            <span class="chk-text">배달앱 수수료·광고비 비중 확인<span class="chk-sub">배달 매출 대비 실지출 비율 월 1회 정산</span></span>
-          </button>
-          <button class="chk-item" type="button" data-chk="jjd_chk_2">
-            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
-            <span class="chk-text">임대료 인상 상한·관리비 내역 점검<span class="chk-sub">계약 갱신 전 법정 기준 및 서면 내역 요청</span></span>
-          </button>
-          <button class="chk-item" type="button" data-chk="jjd_chk_3">
-            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
-            <span class="chk-text">허위·악성 리뷰 대응 기준 마련<span class="chk-sub">증빙 캡처 및 플랫폼 임시 게시중단 절차 숙지</span></span>
-          </button>
-          <button class="chk-item" type="button" data-chk="jjd_chk_4">
-            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
-            <span class="chk-text">정책자금·지자체 이자지원 공고 확인<span class="chk-sub">소진공·서울시·관할 구청 연초 접수 일정 체크</span></span>
-          </button>
-          <button class="chk-item" type="button" data-chk="jjd_chk_5">
-            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
-            <span class="chk-text">영중소 카드 우대수수료 적용 확인<span class="chk-sub">매 반기 여신금융협회 환급·요율 변동 점검</span></span>
-          </button>
-          <button class="chk-item" type="button" data-chk="jjd_chk_6">
-            <span class="chk-box"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
-            <span class="chk-text">근로계약서·급여명세서 교부 점검<span class="chk-sub">불필요한 노무 분쟁 예방을 위한 필수 서류 확인</span></span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- BOARD (현장 제안·불편 제보) -->
-  <div class="tab-panel" id="panel-board">
-    <div class="container">
-      <div class="page-head">
-        <span class="badge" style="margin-bottom:8px;">현장 제안 · 불편 제보</span>
-        <h1 class="page-title">현장 목소리 접수함</h1>
-        <p class="page-sub">사장님들이 직접 겪은 불합리한 유통구조, 수리·인테리어 피해, 수수료·리뷰 불편을 남겨 주세요.</p>
-      </div>
-
-      <div class="board-grid">
-        <form class="panel" id="postForm">
-          <div class="form-field">
-            <label class="form-label" for="postCat">분야</label>
-            <select class="form-select" id="postCat">
-              <option value="물류·유통">물류·유통(불공정 구조)</option>
-              <option value="현장 서비스">냉장·전기·인테리어·일용직</option>
-              <option value="수수료">플랫폼·배달 수수료</option>
-              <option value="임대차">상가 임대차·권리금</option>
-              <option value="리뷰">악성 리뷰·영업방해</option>
-              <option value="지원금">정책자금·세무·노무</option>
-              <option value="기타">기타 현장 제안</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="postTitle">제목</label>
-            <input class="form-input" id="postTitle" type="text" maxlength="60" placeholder="예: 식자재 유통 단가를 투명하게 비교하고 싶어요">
-          </div>
-          <div class="form-field">
-            <label class="form-label" for="postBody">내용</label>
-            <textarea class="form-textarea" id="postBody" maxlength="400" placeholder="현장에서 겪은 불편이나 원하시는 개선 방향을 적어 주세요."></textarea>
-          </div>
-          <button class="btn btn-civic" type="submit" style="width:100%;">
-            <svg class="glyph" style="width:18px;height:18px;" aria-hidden="true"><use href="#glyph-plus"></use></svg>
-            제안 등록하기
-          </button>
-          <div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
-        </form>
-
-        <div class="post-list" id="postList"></div>
-      </div>
-    </div>
-  </div>
 
   <!-- IDEAS (개선·추가 제안) -->
   <div class="tab-panel" id="panel-ideas">
@@ -3080,7 +2934,7 @@ footer {
     const pct = Math.round((done / total) * 100);
     chkCountText.textContent = `${done} / ${total} 완료 (${pct}%)`;
     chkFill.style.width = pct + "%";
-    homeCheckMeta.textContent = `${done}/${total} 항목 완료`;
+    if (homeCheckMeta) homeCheckMeta.textContent = `${done}/${total} 항목 완료`;
   }
   chkItems.forEach(item => {
     item.addEventListener("click", () => {
@@ -3156,7 +3010,7 @@ footer {
     });
   }
 
-  postForm.addEventListener("submit", e => {
+  if (postForm) postForm.addEventListener("submit", e => {
     e.preventDefault();
     const cat = document.getElementById("postCat").value;
     const title = document.getElementById("postTitle").value.trim();
